@@ -23,6 +23,10 @@ button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{o
 
 /* cabeçalho */
 #info{position:fixed;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;padding:12px 16px;border-radius:16px;z-index:5}
+#info[hidden],#infoBtn[hidden]{display:none}
+#info h1{padding-right:46px}
+#infoClose{position:absolute;top:8px;right:8px;width:40px;height:40px;font-size:20px}
+#infoBtn{position:fixed;top:max(10px,env(safe-area-inset-top));left:10px;z-index:5;width:44px;height:44px;padding:0;border:0;border-radius:50%;color:var(--ink);font:italic 400 24px/1 "Instrument Serif",Georgia,serif}
 h1{margin:0;font:400 26px/1.05 "Instrument Serif",Georgia,serif}
 #info p{margin:4px 0 0;color:var(--mute);font-size:13px}
 #info details{margin-top:8px;padding-top:6px;border-top:1px solid var(--line)}
@@ -94,7 +98,7 @@ input[type=text]{width:100%;min-height:48px;padding:0 12px;border:1px solid var(
 #movebar span{flex:1}
 #movebar button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--accbg);color:#fff;font-weight:600}
 #movebar button[hidden]{display:none}
-body.moving #info,body.moving #fabs,body.bar #info{display:none}
+body.moving #info,body.moving #fabs,body.bar #info,body.moving #infoBtn,body.bar #infoBtn{display:none}
 .empty{padding:14px 2px;color:var(--mute);font-size:14px}
 .clear{margin:12px 0 0;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--mute);font-size:14px}
 .clear.warn{border-color:var(--accbg);color:var(--acc)}
@@ -103,6 +107,7 @@ body.open #fabs{display:none}
 @media(max-width:799px){body.open #info{display:none}}
 @media(min-width:800px){
   #info{right:auto;top:16px;left:16px;width:340px;padding:18px 20px}
+  #infoBtn{top:16px;left:16px}
   h1{font-size:36px}
   #info p{font-size:14px}
   #ctl{left:50%;right:auto;bottom:16px;transform:translateX(-50%);padding:0;overflow:visible}
@@ -118,10 +123,12 @@ body.open #fabs{display:none}
 <div id="loading">Carregando o cenário…</div>
 <canvas id="c" aria-label="Cena 3D do espaço da cerimônia" tabindex="0"></canvas>
 
-<header id="info" class="glass">
+<button id="infoBtn" class="glass" aria-expanded="false" aria-controls="info" aria-label="Sobre o casamento">i</button>
+<header id="info" class="glass" hidden>
+  <button class="x" id="infoClose" aria-label="Minimizar">×</button>
   <h1>Casamento ao ar livre</h1>
   <p>Cerimônia simples para 100 convidados. Coloque seus convidados e padrinhos nos lugares.</p>
-  <details id="more">
+  <details id="more" open>
     <summary>O que tem no espaço</summary>
     <ul>
       <li><b>100</b> cadeiras brancas, 10 fileiras de 10</li>
@@ -201,7 +208,13 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small = Math.min(innerWidth, innerHeight) < 700;
-if (innerWidth >= 800) $('more').open = true;
+/* quadro do título começa fechado; o "i" no canto abre */
+function setInfo(open) {
+  $('info').hidden = !open; $('infoBtn').hidden = open; $('infoBtn').setAttribute('aria-expanded', open);
+  (open ? $('infoClose') : $('infoBtn')).focus();
+}
+$('infoBtn').addEventListener('click', () => setInfo(true));
+$('infoClose').addEventListener('click', () => setInfo(false));
 
 /* ---------- aleatório e ruído (determinísticos) ---------- */
 let seed = 20261217;
@@ -1163,7 +1176,7 @@ $('fabG').addEventListener('click', () => openSheet('g'));
 $('fabP').addEventListener('click', () => openSheet('p'));
 $('close').addEventListener('click', closeSheet);
 document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
-addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (moveState) endMove(); else if (!$('sheet').hidden) closeSheet(); });
+addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (moveState) endMove(); else if (!$('sheet').hidden) closeSheet(); else if (!$('info').hidden) setInfo(false); });
 
 /* mudar de lugar: toque numa pessoa (ou em "Mover" na lista) e depois num lugar marcado */
 let moveState = null, markers = null, barTimer = 0;
