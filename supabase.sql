@@ -51,3 +51,29 @@ do $$ begin
     alter publication supabase_realtime add table public.casamento_convidados;
   end if;
 end $$;
+
+-- Planejamento: dados do casamento, tarefas, gastos, fornecedores, cronograma do dia e notas.
+create table if not exists public.casamento_planejamento (
+  id text primary key check (char_length(id) between 4 and 40),
+  tipo text not null check (tipo in ('config', 'tarefa', 'gasto', 'fornecedor', 'dia', 'nota')),
+  dados jsonb not null check (pg_column_size(dados) < 16000),
+  criado_em timestamptz not null default now(),
+  atualizado_em timestamptz not null default now()
+);
+alter table public.casamento_planejamento enable row level security;
+create policy "ler plano" on public.casamento_planejamento for select to anon, authenticated using (true);
+create policy "incluir no plano" on public.casamento_planejamento for insert to anon, authenticated with check (true);
+create policy "alterar plano" on public.casamento_planejamento for update to anon, authenticated using (true) with check (true);
+create policy "remover do plano" on public.casamento_planejamento for delete to anon, authenticated using (true);
+grant select, insert, update, delete on public.casamento_planejamento to anon, authenticated;
+create or replace function public.plano_limite() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+  if (select count(*) from public.casamento_planejamento) >= 1500 then
+    raise exception 'plano cheio';
+  end if;
+  return new;
+end $$;
+create trigger plano_limite before insert on public.casamento_planejamento for each row execute function public.plano_limite();
+create trigger plano_toque before update on public.casamento_planejamento for each row execute function public.casamento_toque();
+alter publication supabase_realtime add table public.casamento_planejamento;

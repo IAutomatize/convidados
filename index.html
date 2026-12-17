@@ -50,17 +50,17 @@ h1{margin:0;font:400 26px/1.05 "Instrument Serif",Georgia,serif}
 .fab small{font-weight:500;font-size:13px;opacity:.85}
 
 /* painel de cadastro: claro, compacto, detalhes em azul */
-#sheet{--s-ink:#1b2333;--s-mute:#667085;--s-line:#e4e7ec;--s-field:#f2f4f7;--blue:#2563eb;--blue-soft:#e8f0fe;
+.panel{--s-ink:#1b2333;--s-mute:#667085;--s-line:#e4e7ec;--s-field:#f2f4f7;--blue:#2563eb;--blue-soft:#e8f0fe;
   position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;flex-direction:column;max-height:80dvh;border-radius:18px 18px 0 0;
   background:#fff;color:var(--s-ink);color-scheme:light;box-shadow:0 -10px 34px rgba(15,23,42,.22);font-size:14px;line-height:1.35}
-#sheet[hidden]{display:none}
-#sheet button:focus-visible,#sheet input:focus-visible,#sheet summary:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.panel[hidden]{display:none}
+.panel button:focus-visible,.panel input:focus-visible,.panel summary:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
 .grab{width:36px;height:4px;margin:6px auto 0;border-radius:2px;background:#d0d5dd}
 .sh-head{display:flex;align-items:center;gap:8px;padding:6px 10px 6px}
 .tabs{flex:1;display:flex;gap:2px;padding:3px;border-radius:10px;background:var(--s-field)}
 .tabs button{flex:1;min-height:34px;border:0;border-radius:8px;background:none;font-weight:600;font-size:14px;color:var(--s-mute)}
 .tabs button[aria-selected=true]{background:#fff;color:var(--blue);box-shadow:0 1px 3px rgba(15,23,42,.12)}
-#sheet .x{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:var(--s-field);color:var(--s-ink);font-size:20px;line-height:1}
+.panel .x{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:var(--s-field);color:var(--s-ink);font-size:20px;line-height:1}
 .sh-body{overflow-y:auto;padding:2px 10px max(12px,env(safe-area-inset-bottom));overscroll-behavior:contain}
 .opts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:2px 0 8px}
 .opt{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--s-mute)}
@@ -69,8 +69,8 @@ h1{margin:0;font:400 26px/1.05 "Instrument Serif",Georgia,serif}
 .seg button[aria-pressed=true]{background:var(--blue);color:#fff}
 .pcard{margin:0 0 6px;padding:7px;border:1px solid var(--s-line);border-radius:10px}
 .ptop{display:flex;align-items:center;gap:6px}
-#sheet input[type=text]{flex:1;width:100%;height:36px;padding:0 10px;border:1px solid var(--s-line);border-radius:8px;background:var(--s-field);font-size:16px;color:var(--s-ink)}
-#sheet input[type=text]:focus{border-color:var(--blue);background:#fff;outline:none;box-shadow:0 0 0 3px var(--blue-soft)}
+.panel input[type=text],.panel input[type=tel],.panel input[type=date],.panel input[type=time],.panel input[inputmode=decimal],.panel select{flex:1;width:100%;height:36px;padding:0 10px;border:1px solid var(--s-line);border-radius:8px;background:var(--s-field);font-size:16px;color:var(--s-ink)}
+.panel input:focus,.panel select:focus,.panel textarea:focus{border-color:var(--blue);background:#fff;outline:none;box-shadow:0 0 0 3px var(--blue-soft)}
 .look{margin-top:5px}
 .look summary{display:flex;align-items:center;gap:8px;min-height:26px;cursor:pointer;font-size:13px;color:var(--s-mute);list-style:none}
 .look summary::-webkit-details-marker{display:none}
@@ -120,6 +120,53 @@ body.moving #info,body.moving #fabs,body.bar #info,body.moving #infoBtn,body.bar
 .clear{margin:10px 0 0;min-height:36px;padding:0 12px;border:1px solid var(--s-line);border-radius:8px;background:#fff;color:var(--s-mute);font-size:13px}
 .clear.warn{border-color:#d92d20;color:#d92d20}
 body.open #fabs{display:none}
+.panel textarea{width:100%;min-height:96px;padding:8px 10px;border:1px solid var(--s-line);border-radius:8px;background:var(--s-field);font:16px/1.4 Inter,system-ui,sans-serif;color:var(--s-ink);resize:vertical}
+.panel select{appearance:none;-webkit-appearance:none;padding-right:26px;background-image:linear-gradient(45deg,transparent 50%,#667085 50%),linear-gradient(135deg,#667085 50%,transparent 50%);background-position:calc(100% - 14px) 15px,calc(100% - 9px) 15px;background-size:5px 5px;background-repeat:no-repeat}
+.ptabs{flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.ptabs::-webkit-scrollbar{display:none}
+.ptabs button{flex:none;min-height:34px;padding:0 12px;border:0;border-radius:999px;background:var(--s-field);font-weight:600;font-size:13px;color:var(--s-mute)}
+.ptabs button[aria-selected=true]{background:var(--blue);color:#fff}
+.pform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:2px 0 4px}
+.pform .wide{grid-column:1/-1}
+.fl{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--s-mute)}
+.fl .seg{align-self:flex-start}
+.panel .fl > input,.panel .fl > select{flex:none}
+.sumline{display:flex;flex-wrap:wrap;gap:4px 12px;margin:10px 0 2px;font-size:13px;color:var(--s-mute)}
+.sumline b{color:var(--s-ink);font-weight:600}
+.pitem{display:flex;align-items:center;gap:8px;border-top:1px solid var(--s-line)}
+.pitem .who{min-height:46px}
+.pitem .who small.late{color:#d92d20}
+.pitem .who .r{margin-left:auto;text-align:right;font-size:13px;color:var(--s-ink);white-space:nowrap}
+.pitem.done b{text-decoration:line-through;color:var(--s-mute)}
+.ck{flex:none;width:24px;height:24px;margin:0;accent-color:var(--blue)}
+.badge{display:inline-block;padding:1px 7px;border-radius:999px;background:var(--s-field);font-size:12px;font-weight:600;color:var(--s-mute)}
+.badge.ok{background:#e7f6ec;color:#067647}.badge.no{background:#fdecea;color:#b42318}.badge.mid{background:var(--blue-soft);color:var(--blue)}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;background:#98a2b3}
+.dot.ok{background:#12b76a}.dot.no{background:#f04438}
+.filters{display:flex;gap:4px;overflow-x:auto;margin:8px 0 2px;scrollbar-width:none}
+.filters button{flex:none;min-height:30px;padding:0 10px;border:1px solid var(--s-line);border-radius:999px;background:#fff;font-size:13px;color:var(--s-ink)}
+.filters button[aria-pressed=true]{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
+.search{margin:6px 0 2px}
+.panel .search{display:block;height:36px;width:100%;padding:0 10px;border:1px solid var(--s-line);border-radius:8px;background:var(--s-field);font-size:16px;color:var(--s-ink)}
+.panel .search[hidden]{display:none}
+.hero{margin:2px 0 8px;padding:12px;border-radius:12px;background:var(--blue-soft);color:#1e3a8a}
+.hero b{display:block;font:400 26px/1.1 "Instrument Serif",Georgia,serif;color:#1e3a8a}
+.hero span{display:block;font-size:13px;margin-top:2px}
+.hero strong{display:block;margin-top:6px;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.card{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:10px;border:1px solid var(--s-line);border-radius:10px;background:#fff;text-align:left;color:var(--s-ink);font-size:13px}
+.card.wide{grid-column:1/-1}
+.card h3{margin:0 0 2px;font-size:13px;font-weight:600;color:var(--s-mute)}
+.card .big{display:block;font-size:22px;font-weight:600;line-height:1.15}
+.card p{margin:2px 0 0;color:var(--s-mute)}
+.card ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:2px}
+.card li.late{color:#d92d20}
+.barx{height:6px;margin:6px 0 2px;border-radius:3px;background:var(--s-field);overflow:hidden}
+.barx i{display:block;height:100%;background:var(--blue);border-radius:3px}
+.barx i.over{background:#f04438}
+.suggest{width:100%;margin:8px 0 0;min-height:38px;border:1px dashed var(--blue);border-radius:10px;background:#fff;color:var(--blue);font-weight:600;font-size:14px}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+#infoCouple{color:var(--ink);font-weight:600}
 
 @media(max-width:799px){body.open #info{display:none}}
 @media(min-width:800px){
@@ -129,7 +176,7 @@ body.open #fabs{display:none}
   #info p{font-size:14px}
   #ctl{left:50%;right:auto;bottom:16px;transform:translateX(-50%);padding:0;overflow:visible}
   #fabs{right:16px;bottom:24px}
-  #sheet{left:auto;top:16px;right:16px;bottom:16px;width:400px;max-height:none;border-radius:18px}
+  .panel{left:auto;top:16px;right:16px;bottom:16px;width:400px;max-height:none;border-radius:18px}
   #movebar{left:50%;right:auto;top:16px;transform:translateX(-50%);width:min(560px,calc(100% - 32px))}
   .grab{display:none}
 }
@@ -144,6 +191,7 @@ body.open #fabs{display:none}
 <header id="info" class="glass" hidden>
   <button class="x" id="infoClose" aria-label="Minimizar">×</button>
   <h1>Casamento ao ar livre</h1>
+  <p id="infoCouple" hidden></p>
   <p>Cerimônia simples para 100 convidados. Coloque seus convidados e padrinhos nos lugares.</p>
   <details id="more" open>
     <summary>O que tem no espaço</summary>
@@ -175,6 +223,10 @@ body.open #fabs{display:none}
 </nav>
 
 <div id="fabs">
+  <button class="fab glass" id="fabPlan" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M8.5 11l1.8 1.8L14 9M8.5 17h7"/></svg>
+    Planejar <small id="cntPlan"></small>
+  </button>
   <button class="fab main" id="fabG" data-tab="g" aria-haspopup="dialog">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="7" r="3.2"/><path d="M2.5 19.5c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6z"/><circle cx="17" cy="8" r="2.6"/><path d="M16.2 12.6c3 .1 5.3 2.2 5.3 5.4v1.5h-4.4c0-2.7-.9-5.1-2.6-6.6.5-.2 1.1-.3 1.7-.3z"/></svg>
     Convidados <small id="cntG">0/100</small>
@@ -187,7 +239,7 @@ body.open #fabs{display:none}
 
 <div id="movebar" class="glass" role="status" hidden><span id="movemsg"></span><div id="movebtns"></div></div>
 
-<section id="sheet" role="dialog" aria-label="Convidados e padrinhos" hidden>
+<section id="sheet" class="panel" role="dialog" aria-label="Convidados e padrinhos" hidden>
   <div class="grab" aria-hidden="true"></div>
   <div class="sh-head">
     <div class="tabs" role="tablist">
@@ -202,9 +254,27 @@ body.open #fabs{display:none}
     <div class="meta"><b id="count"></b><label><input type="checkbox" id="names" checked> Mostrar nomes</label></div>
     <p class="hint">Toque numa pessoa na cena para editar ou mudar de lugar.</p>
     <p class="hint" id="sync"></p>
+    <div class="filters" id="filters" role="group" aria-label="Filtrar por presença"></div>
+    <input type="text" class="search" id="search" placeholder="Buscar pelo nome" aria-label="Buscar pelo nome" autocomplete="off" hidden>
     <ul class="list" id="list"></ul>
-    <button type="button" class="clear" id="clear">Remover todos</button>
+    <div class="tools"><button type="button" class="clear" id="copy">Copiar lista</button><button type="button" class="clear" id="clear">Remover todos</button></div>
   </div>
+</section>
+
+<section id="plan" class="panel" role="dialog" aria-label="Planejamento do casamento" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <div class="sh-head">
+    <div class="ptabs" id="ptabs" role="tablist">
+      <button role="tab" data-t="resumo" aria-selected="true">Resumo</button>
+      <button role="tab" data-t="tarefa" aria-selected="false">Tarefas</button>
+      <button role="tab" data-t="gasto" aria-selected="false">Gastos</button>
+      <button role="tab" data-t="fornecedor" aria-selected="false">Fornecedores</button>
+      <button role="tab" data-t="dia" aria-selected="false">Dia</button>
+      <button role="tab" data-t="nota" aria-selected="false">Notas</button>
+    </div>
+    <button class="x" id="planClose" aria-label="Fechar">×</button>
+  </div>
+  <div class="sh-body" id="planBody"></div>
 </section>
 
 <script>
@@ -339,6 +409,7 @@ function textTex(w, h, draw) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso;
   const paint = () => { draw(c.getContext('2d'), w, h); t.needsUpdate = true; invalidate(); };
+  t.userData.paint = paint;
   paint(); document.fonts?.load('italic 90px "Instrument Serif"').then(paint, () => {});
   return t;
 }
@@ -351,14 +422,19 @@ const sprig = (g, x0, x1, y0) => {
     g.beginPath(); g.ellipse(x + 4, y + 8, 5, 11, -.5, 0, 6.283); g.fill();
   }
 };
+const SIGN = { sig: '', names: '', date: '' };
 const signTex = textTex(512, 720, (g, w, h) => {
   g.fillStyle = '#f7f3ea'; g.fillRect(0, 0, w, h);
   g.strokeStyle = '#8b7356'; g.lineWidth = 3; g.strokeRect(26, 26, w - 52, h - 52);
-  sprig(g, 160, 352, 200);
+  sprig(g, 160, 352, 170);
   g.fillStyle = '#3b3833'; g.textAlign = 'center';
-  g.font = 'italic 104px "Instrument Serif", Georgia, serif'; g.fillText('Sejam', w / 2, 330); g.fillText('bem-vindos', w / 2, 430);
-  g.font = '500 30px Inter, Helvetica, sans-serif'; g.fillStyle = '#6f6a62'; g.fillText('ao nosso casamento', w / 2, 500);
-  sprig(g, 160, 352, 600);
+  g.font = 'italic 104px "Instrument Serif", Georgia, serif'; g.fillText('Sejam', w / 2, 300); g.fillText('bem-vindos', w / 2, 400);
+  if (SIGN.names) {
+    let fs = 64; do { g.font = `italic ${fs}px "Instrument Serif", Georgia, serif`; fs -= 4; } while (g.measureText(SIGN.names).width > w - 90 && fs > 28);
+    g.fillText(SIGN.names, w / 2, 500);
+    if (SIGN.date) { g.font = '500 28px Inter, Helvetica, sans-serif'; g.fillStyle = '#6f6a62'; g.fillText(SIGN.date, w / 2, 548); }
+  } else { g.font = '500 30px Inter, Helvetica, sans-serif'; g.fillStyle = '#6f6a62'; g.fillText('ao nosso casamento', w / 2, 470); }
+  sprig(g, 160, 352, 620);
 });
 const noteTex = textTex(256, 320, (g, w, h) => {
   g.fillStyle = '#f8f4ec'; g.fillRect(0, 0, w, h);
@@ -1068,8 +1144,8 @@ function restore(d) {
 
 /* lista compartilhada no Supabase: cada grupo é uma linha; qualquer mudança avisa os outros aparelhos */
 const SB_URL = 'https://twexysrcryleebelrooo.supabase.co', SB_KEY = 'sb_publishable_Iy92X9IXv4yhJfII_fEAOg_22yUxzZ7', TABLE = 'casamento_convidados';
-const toRow = e => ({ id: e.id, tipo: e.type, dados: { kind: e.kind, side: e.side ?? null, people: e.people, slots: e.slots } });
-const fromRow = r => ({ id: r.id, type: r.tipo, created: r.criado_em, kind: r.dados?.kind, side: r.dados?.side ?? undefined, people: r.dados?.people, slots: r.dados?.slots });
+const toRow = e => ({ id: e.id, tipo: e.type, dados: { kind: e.kind, side: e.side ?? null, people: e.people, slots: e.slots, status: e.status || 'pendente', lado: e.lado || null, fone: e.fone || '', obs: e.obs || '' } });
+const fromRow = r => ({ id: r.id, type: r.tipo, created: r.criado_em, kind: r.dados?.kind, side: r.dados?.side ?? undefined, people: r.dados?.people, slots: r.dados?.slots, status: r.dados?.status || 'pendente', lado: r.dados?.lado || undefined, fone: r.dados?.fone || '', obs: r.dados?.obs || '' });
 function syncNote(t) { $('sync').textContent = t; }
 const remote = {
   sb: null, timer: 0, pending: new Map(), deleting: new Set(),
@@ -1085,6 +1161,7 @@ const remote = {
       this.sb.channel('lista-casamento').on('postgres_changes', { event: '*', schema: 'public', table: TABLE }, () => this.later()).subscribe();
       document.addEventListener('visibilitychange', () => { if (!document.hidden) this.later(); });
       syncNote('Lista compartilhada: quem abrir o link vê e edita as mesmas pessoas, ao vivo.');
+      planRemote.init(this.sb);
     } catch (err) {
       console.warn('Supabase:', err); this.sb = null;
       syncNote('Sem conexão com a lista compartilhada. Por enquanto, salvando só neste aparelho.');
@@ -1130,7 +1207,11 @@ function focusEntry(e) {
 }
 
 /* formulário (cadastro e edição) */
-const form = { tab: 'g', kind: 'single', side: 'noiva', kids: 0, edit: null, open: [], p: [] };
+const form = { tab: 'g', kind: 'single', side: 'noiva', kids: 0, edit: null, open: [], p: [], det: null, openDet: false, filter: 'todos', q: '' };
+const newDet = () => ({ status: 'pendente', lado: 'ambos', fone: '', obs: '' });
+form.det = newDet();
+const STATUS = [['pendente', 'Pendente'], ['confirmado', 'Confirmado'], ['nao', 'Não vai']];
+const statusName = s => (STATUS.find(x => x[0] === s) || STATUS[0])[1];
 const newPerson = (sex, kid = false) => ({ name: '', sex, kid, look: randomLook(sex, {}, kid) });
 const freshPeople = () => [newPerson('m'), newPerson('h'), newPerson('m', true), newPerson('h', true), newPerson('m', true)];
 form.p = freshPeople();
@@ -1176,6 +1257,13 @@ function renderForm() {
       ${g ? `<div class="opt">Filhos ${segs('kids', [['0', '0'], ['1', '1'], ['2', '2'], ['3', '3']], 'Filhos que vêm junto')}</div>`
           : `<div class="opt">Lado ${segs('side', [['noiva', 'Noiva'], ['noivo', 'Noivo']], 'Lado do altar')}</div>`}</div>` +
     formPeople().map(personHTML).join('') +
+    `<details class="look pcard" id="detBox"${form.openDet ? ' open' : ''}><summary><span class="dot ${form.det.status === 'confirmado' ? 'ok' : form.det.status === 'nao' ? 'no' : ''}"></span>Mais detalhes · <b>${statusName(form.det.status)}</b></summary>
+      <div class="grid">
+        <span>Presença</span><div class="seg" role="group" aria-label="Presença">${STATUS.map(([v, n]) => `<button type="button" data-a="status" data-v="${v}" aria-pressed="${form.det.status === v}">${n}</button>`).join('')}</div>
+        ${g ? `<span>Lado</span><div class="seg" role="group" aria-label="Convidado de quem">${[['noiva', 'Noiva'], ['noivo', 'Noivo'], ['ambos', 'Ambos']].map(([v, n]) => `<button type="button" data-a="lado" data-v="${v}" aria-pressed="${form.det.lado === v}">${n}</button>`).join('')}</div>` : ''}
+        <span>Telefone</span><input type="tel" id="fone" maxlength="30" placeholder="(11) 99999-9999" aria-label="Telefone" value="${esc(form.det.fone)}" autocomplete="off">
+        <span>Obs.</span><input type="text" id="obs" maxlength="120" placeholder="Ex.: vegetariano, alergia" aria-label="Observação" value="${esc(form.det.obs)}" autocomplete="off">
+      </div></details>` +
     `<div class="actions"><button type="submit" class="primary">${ed ? 'Salvar alterações' : g ? (fam ? 'Sentar a família' : two ? 'Sentar o casal' : 'Sentar convidado') : (two ? 'Colocar o casal no altar' : 'Colocar no altar')}</button>
       ${ed ? '<button type="button" class="ghost danger" data-a="remove">Remover</button>' : ''}</div>`;
   document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === form.tab));
@@ -1188,16 +1276,23 @@ const placeName = (e, i) => {
 function refresh() {
   const seated = data.guests.reduce((n, e) => n + e.people.length, 0), pad = data.padrinhos.reduce((n, e) => n + e.people.length, 0);
   $('cntG').textContent = `${seated}/100`; $('cntP').textContent = pad;
-  const g = form.tab === 'g', list = (g ? data.guests : data.padrinhos).slice().reverse();
-  $('count').textContent = g ? `${seated} de 100 lugares ocupados` : `${pad} ${pad === 1 ? 'padrinho' : 'padrinhos'} no altar`;
-  $('list').innerHTML = list.length ? list.map(e => { const n = esc(namesOf(e)); return `<li>
-      <button class="who" data-focus="${e.id}"><span class="dots">${e.people.map(p => `<i style="background:${esc(p.look.outfit)}"></i>`).join('')}</span>
-        <span><b>${n}</b><small>${placeName(e, 0)}</small></span></button>
+  const g = form.tab === 'g', all = (g ? data.guests : data.padrinhos).slice().reverse();
+  const cnt = st => all.filter(e => (e.status || 'pendente') === st).reduce((n, e) => n + e.people.length, 0);
+  $('count').textContent = g ? `${seated} de 100 lugares · ${cnt('confirmado')} confirmados` : `${pad} ${pad === 1 ? 'padrinho' : 'padrinhos'} · ${cnt('confirmado')} confirmados`;
+  const q = form.q.trim().toLowerCase();
+  const list = all.filter(e => (form.filter === 'todos' || (e.status || 'pendente') === form.filter) && (!q || namesOf(e).toLowerCase().includes(q)));
+  $('filters').innerHTML = all.length ? [['todos', `Todos ${all.reduce((n, e) => n + e.people.length, 0)}`], ['confirmado', `Confirmados ${cnt('confirmado')}`], ['pendente', `Pendentes ${cnt('pendente')}`], ['nao', `Não vão ${cnt('nao')}`]]
+    .map(([v, n]) => `<button type="button" data-f="${v}" aria-pressed="${form.filter === v}">${n}</button>`).join('') : '';
+  $('search').hidden = all.length < 8;
+  $('list').innerHTML = list.length ? list.map(e => { const n = esc(namesOf(e)), st = e.status || 'pendente'; return `<li>
+      <button class="who" data-focus="${e.id}"><span class="dot ${st === 'confirmado' ? 'ok' : st === 'nao' ? 'no' : ''}" title="${statusName(st)}"></span>
+        <span><b>${n}</b><small>${[placeName(e, 0), statusName(st), e.lado && e.lado !== 'ambos' ? 'lado ' + (e.lado === 'noiva' ? 'da noiva' : 'do noivo') : '', e.obs].filter(Boolean).map(esc).join(' · ')}</small></span></button>
       <button class="ib" data-ed="${e.id}" aria-label="Editar ${n}">${ICON.edit}</button>
       <button class="ib" data-mv="${e.id}" aria-label="Mudar de lugar: ${n}">${ICON.move}</button>
       <button class="ib rm" data-rm="${e.id}" aria-label="Remover ${n}">${ICON.del}</button></li>`; }).join('')
-    : `<li class="empty">${g ? 'Nenhum convidado ainda.' : 'Nenhum padrinho ainda.'}</li>`;
-  $('clear').hidden = !list.length; $('clear').classList.remove('warn'); $('clear').textContent = 'Remover todos';
+    : `<li class="empty">${all.length ? 'Ninguém nesse filtro.' : g ? 'Nenhum convidado ainda.' : 'Nenhum padrinho ainda.'}</li>`;
+  $('copy').hidden = !all.length;
+  $('clear').hidden = !all.length; $('clear').classList.remove('warn'); $('clear').textContent = 'Remover todos';
 }
 function readPeople(g) {
   return formPeople().map(i => {
@@ -1228,45 +1323,56 @@ function submit(ev) {
     if (!e) { stopEdit(); return; }
     const slots = slotsAfterEdit(e, n, form.side);
     if (!slots) { msg(`Não há ${n} lugares juntos livres para esse grupo.`); return; }
-    Object.assign(e, { people, kind: form.kind, slots }); if (!g) e.side = form.side;
+    Object.assign(e, { people, kind: form.kind, slots, status: form.det.status, fone: form.det.fone.trim(), obs: form.det.obs.trim() }); if (!g) e.side = form.side; else e.lado = form.det.lado;
     hideEntry(e.id); showEntry(e); renderer.shadowMap.needsUpdate = true; save(); refresh(); remote.upsert([e]);
     msg(`Alterações salvas: ${namesOf(e)}.`); focusEntry(e); stopEdit();
     return;
   }
   const slots = g ? freeSeats(n) : freeSpots(form.side, n);
   if (!slots) { msg(g ? (n > 1 ? `Não há mais ${n} lugares juntos livres.` : 'Todos os 100 lugares já estão ocupados.') : 'Não há mais espaço desse lado do altar.'); return; }
-  const e = { id: uid(), type: g ? 'g' : 'p', kind: form.kind, people, slots, created: new Date().toISOString() };
-  if (!g) e.side = form.side;
+  const e = { id: uid(), type: g ? 'g' : 'p', kind: form.kind, people, slots, created: new Date().toISOString(), status: form.det.status, fone: form.det.fone.trim(), obs: form.det.obs.trim() };
+  if (!g) e.side = form.side; else e.lado = form.det.lado;
   (g ? data.guests : data.padrinhos).push(e);
   showEntry(e); renderer.shadowMap.needsUpdate = true; save(); refresh(); remote.upsert([e]);
   msg(`${namesOf(e)} ${g ? (n > 1 ? 'sentaram' : 'sentou') : (n > 1 ? 'estão' : 'está')} ${g ? 'na ' + placeName(e, 0).toLowerCase() : 'no ' + placeName(e, 0).toLowerCase()}.`);
   focusEntry(e);
   form.p.forEach(p => { p.name = ''; p.look = randomLook(p.sex, {}, p.kid); });
+  form.det = { ...newDet(), lado: form.det.lado };
   renderForm();
   if (matchMedia('(pointer: fine)').matches) $('nm0')?.focus(); else document.activeElement?.blur();
 }
 function startEdit(id) {
   const e = findEntry(id); if (!e) return;
   endMove(true); hideBar();
+  if (!$('plan').hidden) closePlan();
   const adults = e.people.filter(p => !p.kid), kids = e.people.filter(p => p.kid);
   form.p = freshPeople();
   adults.forEach((p, i) => { form.p[i] = { name: p.name, sex: p.sex, kid: false, look: { ...p.look } }; });
   kids.forEach((p, i) => { form.p[2 + i] = { name: p.name, sex: p.sex, kid: true, look: { ...p.look } }; });
-  Object.assign(form, { tab: e.type, edit: id, kind: adults.length > 1 ? 'casal' : 'single', kids: kids.length, side: e.side || 'noiva', open: [] });
+  Object.assign(form, { tab: e.type, edit: id, kind: adults.length > 1 ? 'casal' : 'single', kids: kids.length, side: e.side || 'noiva', open: [],
+    det: { status: e.status || 'pendente', lado: e.lado || 'ambos', fone: e.fone || '', obs: e.obs || '' }, openDet: !!(e.fone || e.obs) });
   $('sheet').hidden = false; document.body.classList.add('open');
   renderForm(); refresh(); msg(''); layoutView(); focusEntry(e);
   $('sheet').querySelector('.sh-body').scrollTop = 0;
 }
-function stopEdit() { form.edit = null; form.p = freshPeople(); form.kind = 'single'; form.kids = 0; form.open = []; renderForm(); }
+function stopEdit() { form.edit = null; form.p = freshPeople(); form.kind = 'single'; form.kids = 0; form.open = []; form.det = newDet(); form.openDet = false; renderForm(); }
 $('form').addEventListener('submit', submit);
-$('form').addEventListener('input', e => { const i = e.target.dataset.i; if (e.target.matches('input[type=text]') && i != null) form.p[i].name = e.target.value; });
-$('form').addEventListener('toggle', e => { if (e.target.matches('details.look')) form.open[e.target.dataset.i] = e.target.open; }, true);
+$('form').addEventListener('input', e => {
+  const i = e.target.dataset.i;
+  if (e.target.id === 'fone' || e.target.id === 'obs') form.det[e.target.id] = e.target.value;
+  else if (e.target.matches('input[type=text]') && i != null) form.p[i].name = e.target.value;
+});
+$('form').addEventListener('toggle', e => {
+  if (e.target.id === 'detBox') form.openDet = e.target.open;
+  else if (e.target.matches('details.look')) form.open[e.target.dataset.i] = e.target.open;
+}, true);
 $('form').addEventListener('click', e => {
   const b = e.target.closest('button[data-a]'); if (!b) return;
   const a = b.dataset.a, v = b.dataset.v, p = form.p[b.dataset.i];
   if (a === 'canceledit') { stopEdit(); msg(''); return; }
   if (a === 'remove') { const id = form.edit, e2 = findEntry(id); if (e2) { removeEntry(id); msg(`${namesOf(e2)} saiu da lista.`); } stopEdit(); return; }
   if (a === 'kind' || a === 'side') form[a] = v;
+  else if (a === 'status' || a === 'lado') form.det[a] = v;
   else if (a === 'kids') form.kids = +v;
   else if (a === 'sex') { if (p.sex !== v) { p.sex = v; p.look = randomLook(v, { skin: p.look.skin, hairColor: p.look.hairColor }, p.kid); } }
   else if (a === 'rand') p.look = randomLook(p.sex, {}, p.kid);
@@ -1280,6 +1386,19 @@ $('list').addEventListener('click', e => {
   else if (mv) startMove(mv.dataset.mv);
   else if (rm) { const id = rm.dataset.rm; if (form.edit === id) stopEdit(); removeEntry(id); msg('Removido.'); }
   else if (fo) { const en = findEntry(fo.dataset.focus); if (en) focusEntry(en); }
+});
+$('filters').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { form.filter = b.dataset.f; refresh(); } });
+$('search').addEventListener('input', e => { form.q = e.target.value; refresh(); });
+$('copy').addEventListener('click', async () => {
+  const g = form.tab === 'g', all = g ? data.guests : data.padrinhos, lines = [];
+  lines.push(`${g ? 'Convidados' : 'Padrinhos'} (${all.reduce((n, e) => n + e.people.length, 0)} pessoas)`);
+  for (const [st, name] of STATUS) {
+    const grp = all.filter(e => (e.status || 'pendente') === st); if (!grp.length) continue;
+    lines.push('', `${name} (${grp.reduce((n, e) => n + e.people.length, 0)})`);
+    grp.forEach(e => lines.push(`- ${[namesOf(e), placeName(e, 0), e.fone, e.obs].filter(Boolean).join(' · ')}`));
+  }
+  try { await navigator.clipboard.writeText(lines.join('\n')); msg('Lista copiada. Cole no WhatsApp ou onde quiser.'); }
+  catch { msg('Não consegui copiar neste navegador.'); }
 });
 $('clear').addEventListener('click', () => {
   const c = $('clear');
@@ -1298,17 +1417,18 @@ $('names').addEventListener('change', e => {
 });
 
 /* abrir e fechar o painel */
-function setTab(t) { form.tab = t; form.edit = null; form.p = freshPeople(); form.kind = 'single'; form.kids = 0; form.open = []; renderForm(); refresh(); msg(''); }
+function setTab(t) { form.tab = t; form.edit = null; form.p = freshPeople(); form.kind = 'single'; form.kids = 0; form.open = []; form.det = newDet(); form.openDet = false; form.filter = 'todos'; form.q = ''; renderForm(); refresh(); msg(''); }
 function openSheet(t) {
+  if (!$('plan').hidden) closePlan();
   setTab(t); $('sheet').hidden = false; document.body.classList.add('open'); layoutView();
   if (matchMedia('(pointer: fine)').matches) $('nm0')?.focus();
 }
-function closeSheet() { $('sheet').hidden = true; document.body.classList.remove('open'); form.edit = null; layoutView(); $(form.tab === 'g' ? 'fabG' : 'fabP').focus(); }
+function closeSheet() { $('sheet').hidden = true; if ($('plan').hidden) document.body.classList.remove('open'); form.edit = null; layoutView(); $(form.tab === 'g' ? 'fabG' : 'fabP').focus(); }
 $('fabG').addEventListener('click', () => openSheet('g'));
 $('fabP').addEventListener('click', () => openSheet('p'));
 $('close').addEventListener('click', closeSheet);
 document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
-addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (moveState) endMove(); else if (!$('movebar').hidden) hideBar(); else if (!$('sheet').hidden) closeSheet(); else if (!$('info').hidden) setInfo(false); });
+addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (moveState) endMove(); else if (!$('movebar').hidden) hideBar(); else if (!$('plan').hidden) closePlan(); else if (!$('sheet').hidden) closeSheet(); else if (!$('info').hidden) setInfo(false); });
 
 /* tocar numa pessoa abre Editar e Mover; Mover marca os lugares livres */
 let moveState = null, markers = null, barTimer = 0;
@@ -1352,6 +1472,7 @@ function selectEntry(id) {
 function startMove(id) {
   const e = findEntry(id); if (!e) return;
   if (!$('sheet').hidden) closeSheet();
+  if (!$('plan').hidden) closePlan();
   endMove(true);
   const T = targetsFor(e), o = new THREE.Object3D(), n = e.people.length;
   /* um ponto por lugar livre; o toque escolhe o grupo de lugares mais centrado nele */
@@ -1412,10 +1533,314 @@ function doMove(t) {
   });
 }
 
+/* =====================================================================
+   PLANEJAMENTO: dados do casamento, tarefas, gastos, fornecedores, cronograma do dia e notas
+   ===================================================================== */
+const PKEY = 'casamento-plano:v1', PTABLE = 'casamento_planejamento';
+const plan = { items: new Map(), tab: 'resumo', edit: null, draft: {}, openCfg: false };
+const BRL = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+const money = v => BRL.format(+v || 0);
+const parseMoney = v => {
+  if (typeof v === 'number') return v;
+  let s = String(v || '').replace(/[^\d,.-]/g, '');
+  if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+  const n = parseFloat(s);
+  return isFinite(n) ? Math.round(n * 100) / 100 : 0;
+};
+const moneyInput = n => n ? (+n).toLocaleString('pt-BR', { useGrouping: false, maximumFractionDigits: 2 }) : '';
+const fmtDate = d => d ? d.split('-').reverse().join('/') : '';
+const toDate = s => { if (!s) return null; const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const today = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
+const daysUntil = s => { const d = toDate(s); return d ? Math.round((d - today()) / 864e5) : null; };
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const CATS = ['Local', 'Comida e bebida', 'Bolo e doces', 'Decoração e flores', 'Roupas e beleza', 'Fotos e vídeo', 'Música', 'Convites e papelaria', 'Cartório e documentos', 'Alianças', 'Lembrancinhas', 'Outros'];
+const VSTATUS = ['Pesquisando', 'Orçado', 'Contratado', 'Pago'];
+const TYPES = {
+  config: { fields: [['noivos', 'text', 'Nomes (ex.: Carla & Bruno)', 'wide'], ['data', 'date', 'Data do casamento'], ['hora', 'time', 'Horário da cerimônia'], ['local', 'text', 'Local (sítio, chácara, endereço)', 'wide'], ['orcamento', 'money', 'Orçamento total (R$)', 'wide']] },
+  tarefa: { tab: 'Tarefas', add: 'Adicionar tarefa', fields: [['titulo', 'text', 'O que precisa fazer', 'wide req'], ['prazo', 'date', 'Prazo'], ['resp', 'seg', 'Quem', ['Noiva', 'Noivo', 'Ambos']], ['obs', 'text', 'Observação (opcional)', 'wide']] },
+  gasto: { tab: 'Gastos', add: 'Adicionar gasto', fields: [['item', 'text', 'Gasto (ex.: buffet, vestido)', 'wide req'], ['categoria', 'select', 'Categoria', CATS], ['vencimento', 'date', 'Vencimento'], ['previsto', 'money', 'Valor (R$)'], ['pago', 'money', 'Já pago (R$)'], ['fornecedor', 'text', 'Fornecedor (opcional)', 'wide']] },
+  fornecedor: { tab: 'Fornecedores', add: 'Adicionar fornecedor', fields: [['nome', 'text', 'Nome do fornecedor', 'wide req'], ['servico', 'select', 'Serviço', CATS], ['status', 'select', 'Situação', VSTATUS], ['contato', 'text', 'Telefone ou @instagram'], ['valor', 'money', 'Valor (R$)'], ['obs', 'text', 'Observação (opcional)', 'wide']] },
+  dia: { tab: 'Dia', add: 'Adicionar horário', fields: [['hora', 'time', 'Hora', 'req'], ['resp', 'text', 'Quem cuida (opcional)'], ['atividade', 'text', 'O que acontece', 'wide req']] },
+  nota: { tab: 'Notas', add: 'Salvar nota', fields: [['titulo', 'text', 'Título (ex.: músicas, votos, ideias)', 'wide req'], ['texto', 'area', 'Escreva aqui', 'wide']] },
+};
+const PTABS = [['resumo', 'Resumo'], ['tarefa', 'Tarefas'], ['gasto', 'Gastos'], ['fornecedor', 'Fornecedores'], ['dia', 'Dia'], ['nota', 'Notas']];
+const ofType = t => [...plan.items.values()].filter(x => x.tipo === t);
+const cfg = () => plan.items.get('config') || { id: 'config', tipo: 'config' };
+
+function savePlan() { try { localStorage.setItem(PKEY, JSON.stringify([...plan.items.values()])); } catch {} }
+function loadPlan() { try { return JSON.parse(localStorage.getItem(PKEY) || '[]'); } catch { return []; } }
+function applyPlan(list) {
+  plan.items = new Map(list.filter(x => x && typeof x.id === 'string' && TYPES[x.tipo]).map(x => [x.id, x]));
+  savePlan(); afterPlanChange();
+}
+function afterPlanChange() {
+  updateCouple();
+  if (!$('plan').hidden) renderPlan(true);
+}
+function putItems(list) {
+  for (const x of list) plan.items.set(x.id, x);
+  savePlan(); afterPlanChange(); planRemote.upsert(list);
+}
+function dropItem(id) { plan.items.delete(id); savePlan(); afterPlanChange(); planRemote.remove([id]); }
+
+/* sincronização com o Supabase (mesmo jeito da lista de convidados) */
+const planRemote = {
+  sb: null, timer: 0, pending: new Map(), deleting: new Set(),
+  async init(sb) {
+    if (!sb) return;
+    this.sb = sb;
+    try {
+      const rows = await this.fetch();
+      if (!rows.length && plan.items.size) await this.upsert([...plan.items.values()]);
+      else applyPlan(rows);
+      sb.channel('plano-casamento').on('postgres_changes', { event: '*', schema: 'public', table: PTABLE }, () => this.later()).subscribe();
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) this.later(); });
+    } catch (err) { console.warn('Plano:', err); this.sb = null; }
+  },
+  async fetch() {
+    const { data: rows, error } = await this.sb.from(PTABLE).select('id,tipo,dados,criado_em').order('criado_em');
+    if (error) throw error;
+    return rows.map(r => ({ ...r.dados, id: r.id, tipo: r.tipo, _criado: r.criado_em }));
+  },
+  later() {
+    if (!this.sb) return;
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => this.fetch().then(list => {
+      list = list.filter(x => !this.deleting.has(x.id));
+      for (const x of this.pending.values()) { const i = list.findIndex(y => y.id === x.id); if (i < 0) list.push(x); else list[i] = x; }
+      applyPlan(list);
+    }, err => console.warn(err)), 200);
+  },
+  async upsert(list) {
+    if (!this.sb || !list.length) return;
+    list.forEach(x => this.pending.set(x.id, x));
+    const rows = list.map(({ id, tipo, _criado, ...dados }) => ({ id, tipo, dados }));
+    const { error } = await this.sb.from(PTABLE).upsert(rows);
+    list.forEach(x => this.pending.delete(x.id));
+    if (error) { console.warn(error); pmsg('Não consegui salvar no planejamento compartilhado. Confira a internet.'); }
+  },
+  async remove(ids) {
+    if (!this.sb || !ids.length) return;
+    ids.forEach(id => this.deleting.add(id));
+    const { error } = await this.sb.from(PTABLE).delete().in('id', ids);
+    ids.forEach(id => this.deleting.delete(id));
+    if (error) { console.warn(error); pmsg('Não consegui remover do planejamento compartilhado.'); }
+  },
+};
+
+/* formulário genérico */
+function fieldHTML(t, [k, kind, label, flags = '', opts]) {
+  if (Array.isArray(flags)) { opts = flags; flags = ''; }
+  const v = plan.draft[k] ?? '', wide = /wide/.test(flags) ? ' wide' : '', id = `pf-${t}-${k}`;
+  if (kind === 'text') return `<input class="${wide.trim()}" type="text" id="${id}" data-k="${k}" maxlength="${k === 'titulo' || k === 'atividade' || k === 'item' ? 120 : 80}" placeholder="${label}" aria-label="${label}" value="${esc(v)}" autocomplete="off">`;
+  if (kind === 'area') return `<textarea class="${wide.trim()}" id="${id}" data-k="${k}" maxlength="4000" placeholder="${label}" aria-label="${label}">${esc(v)}</textarea>`;
+  if (kind === 'money') return `<label class="fl${wide}"><span>${label}</span><input type="text" inputmode="decimal" id="${id}" data-k="${k}" placeholder="0" value="${esc(v)}" autocomplete="off"></label>`;
+  if (kind === 'date' || kind === 'time') return `<label class="fl${wide}"><span>${label}</span><input type="${kind}" id="${id}" data-k="${k}" value="${esc(v)}"></label>`;
+  if (kind === 'select') return `<label class="fl${wide}"><span>${label}</span><select id="${id}" data-k="${k}"><option value=""></option>${opts.map(o => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></label>`;
+  if (kind === 'seg') return `<div class="fl${wide}"><span>${label}</span><div class="seg" role="group" aria-label="${label}">${opts.map(o => `<button type="button" data-seg="${k}" data-v="${esc(o)}" aria-pressed="${v === o}">${esc(o)}</button>`).join('')}</div></div>`;
+  return '';
+}
+function formHTML(t, submitLabel, extra = '') {
+  return `<form class="pform" data-t="${t}" novalidate>${TYPES[t].fields.map(f => fieldHTML(t, f)).join('')}
+    <div class="actions wide"><button type="submit" class="primary">${submitLabel}</button>${extra}</div></form>`;
+}
+function readDraft(t) {
+  const out = {};
+  for (const [k, kind] of TYPES[t].fields) {
+    const v = plan.draft[k];
+    out[k] = kind === 'money' ? parseMoney(v) : (typeof v === 'string' ? v.trim() : v ?? '');
+  }
+  return out;
+}
+function draftFrom(item, t) {
+  const d = {};
+  for (const [k, kind] of TYPES[t].fields) d[k] = kind === 'money' ? moneyInput(item?.[k]) : item?.[k] ?? '';
+  return d;
+}
+function pmsg(t) { const el = $('pmsg'); if (el) el.textContent = t; }
+
+/* listas */
+function rowsHTML(t) {
+  const items = ofType(t), now = today();
+  if (t === 'tarefa') {
+    items.sort((a, b) => (!!a.feito - !!b.feito) || String(a.prazo || '9999').localeCompare(String(b.prazo || '9999')));
+    return items.map(x => {
+      const late = !x.feito && x.prazo && toDate(x.prazo) < now;
+      return `<li class="pitem${x.feito ? ' done' : ''}"><input type="checkbox" class="ck" data-done="${x.id}" aria-label="Feito: ${esc(x.titulo)}"${x.feito ? ' checked' : ''}>
+        <button class="who" data-open="${x.id}"><span><b>${esc(x.titulo)}</b><small${late ? ' class="late"' : ''}>${[x.prazo ? (late ? 'Atrasada · ' : 'Até ') + fmtDate(x.prazo) : 'Sem prazo', x.resp].filter(Boolean).map(esc).join(' · ')}</small></span></button></li>`;
+    }).join('');
+  }
+  if (t === 'gasto') {
+    items.sort((a, b) => String(a.vencimento || '9999').localeCompare(String(b.vencimento || '9999')));
+    return items.map(x => {
+      const falta = Math.max(0, (+x.previsto || 0) - (+x.pago || 0)), late = falta > 0 && x.vencimento && toDate(x.vencimento) < now;
+      return `<li class="pitem"><button class="who" data-open="${x.id}"><span><b>${esc(x.item)}</b><small${late ? ' class="late"' : ''}>${[x.categoria, x.vencimento ? (late ? 'Venceu ' : 'Vence ') + fmtDate(x.vencimento) : '', x.fornecedor].filter(Boolean).map(esc).join(' · ')}</small></span>
+        <span class="r">${money(x.previsto)}<br><span class="badge ${falta ? 'mid' : 'ok'}">${falta ? 'falta ' + money(falta) : 'pago'}</span></span></button></li>`;
+    }).join('');
+  }
+  if (t === 'fornecedor') {
+    items.sort((a, b) => VSTATUS.indexOf(b.status) - VSTATUS.indexOf(a.status) || String(a.nome).localeCompare(String(b.nome)));
+    return items.map(x => `<li class="pitem"><button class="who" data-open="${x.id}"><span><b>${esc(x.nome)}</b><small>${[x.servico, x.contato, x.valor ? money(x.valor) : ''].filter(Boolean).map(esc).join(' · ')}</small></span>
+      <span class="r"><span class="badge ${x.status === 'Pago' || x.status === 'Contratado' ? 'ok' : x.status === 'Orçado' ? 'mid' : ''}">${esc(x.status || 'Pesquisando')}</span></span></button></li>`).join('');
+  }
+  if (t === 'dia') {
+    items.sort((a, b) => String(a.hora || '').localeCompare(String(b.hora || '')));
+    return items.map(x => `<li class="pitem"><button class="who" data-open="${x.id}"><span class="badge mid">${esc(x.hora || '--:--')}</span><span><b>${esc(x.atividade)}</b>${x.resp ? `<small>${esc(x.resp)}</small>` : ''}</span></button></li>`).join('');
+  }
+  items.sort((a, b) => String(b._criado || '').localeCompare(String(a._criado || '')));
+  return items.map(x => `<li class="pitem"><button class="who" data-open="${x.id}"><span><b>${esc(x.titulo)}</b><small>${esc(String(x.texto || '').split('\n')[0].slice(0, 90))}</small></span></button></li>`).join('');
+}
+function sumHTML(t) {
+  const items = ofType(t);
+  if (t === 'tarefa') { const done = items.filter(x => x.feito).length; return `<div class="sumline"><span><b>${done}</b> de <b>${items.length}</b> feitas</span></div>`; }
+  if (t === 'gasto') {
+    const prev = items.reduce((a, x) => a + (+x.previsto || 0), 0), pago = items.reduce((a, x) => a + (+x.pago || 0), 0), meta = +cfg().orcamento || 0;
+    return `<div class="sumline"><span>Previsto <b>${money(prev)}</b></span><span>Pago <b>${money(pago)}</b></span><span>Falta <b>${money(Math.max(0, prev - pago))}</b></span>${meta ? `<span>Meta <b>${money(meta)}</b></span>` : ''}</div>${meta ? `<div class="barx"><i class="${prev > meta ? 'over' : ''}" style="width:${Math.min(100, prev / meta * 100)}%"></i></div>` : ''}`;
+  }
+  if (t === 'fornecedor') { const ok = items.filter(x => x.status === 'Contratado' || x.status === 'Pago').length; return `<div class="sumline"><span><b>${ok}</b> contratados de <b>${items.length}</b></span></div>`; }
+  if (t === 'dia') return `<div class="sumline"><span><b>${items.length}</b> ${items.length === 1 ? 'horário' : 'horários'} no cronograma</span></div>`;
+  return `<div class="sumline"><span><b>${items.length}</b> ${items.length === 1 ? 'nota' : 'notas'}</span></div>`;
+}
+
+/* sugestões prontas para começar */
+const SUGG_TASKS = [
+  ['Definir data e horário', 365, 'Ambos'], ['Definir orçamento total', 365, 'Ambos'], ['Reservar o local', 330, 'Ambos'],
+  ['Montar lista de convidados', 300, 'Ambos'], ['Escolher padrinhos', 270, 'Ambos'], ['Contratar fotógrafo', 240, 'Ambos'],
+  ['Contratar comida e bebida', 240, 'Ambos'], ['Escolher vestido da noiva', 210, 'Noiva'], ['Definir decoração e flores', 150, 'Noiva'],
+  ['Roupa do noivo', 150, 'Noivo'], ['Comprar alianças', 120, 'Ambos'], ['Encomendar bolo e doces', 120, 'Ambos'],
+  ['Dar entrada no cartório (habilitação)', 100, 'Ambos'], ['Enviar convites', 90, 'Ambos'], ['Escolher músicas da cerimônia', 90, 'Ambos'],
+  ['Confirmar presença dos convidados', 30, 'Ambos'], ['Montar o mapa de lugares', 21, 'Ambos'], ['Passar o cronograma para os fornecedores', 14, 'Ambos'],
+  ['Prova final do vestido', 14, 'Noiva'], ['Pagar fornecedores restantes', 7, 'Ambos'],
+];
+const SUGG_DAY = [['13:00', 'Montagem e decoração do espaço'], ['15:00', 'Noivos se arrumando e fotos'], ['15:30', 'Chegada dos convidados'], ['16:00', 'Entrada do noivo e dos padrinhos'],
+  ['16:10', 'Entrada da noiva'], ['16:15', 'Cerimônia'], ['16:50', 'Saída dos noivos com chuva de pétalas'], ['17:00', 'Fotos com família e padrinhos'],
+  ['17:30', 'Recepção e comida'], ['18:30', 'Bolo e brinde'], ['19:00', 'Primeira dança'], ['21:00', 'Encerramento']];
+function addSuggestions(t) {
+  const base = toDate(cfg().data), list = [];
+  if (t === 'tarefa') SUGG_TASKS.forEach(([titulo, dias, resp], i) => {
+    let prazo = '';
+    if (base) {
+      const d = new Date(base); d.setDate(d.getDate() - dias);
+      if (d < today()) { d.setTime(today().getTime()); d.setDate(d.getDate() + 14 + i); }   /* prazo já passou: dá duas semanas */
+      if (d > base) d.setTime(base.getTime());
+      prazo = ymd(d);
+    }
+    const feito = (i === 0 && !!cfg().data) || (i === 1 && !!+cfg().orcamento);
+    list.push({ id: uid(), tipo: 'tarefa', titulo, prazo, resp, obs: '', feito });
+  });
+  else SUGG_DAY.forEach(([hora, atividade]) => list.push({ id: uid(), tipo: 'dia', hora, atividade, resp: '' }));
+  putItems(list);
+  pmsg(t === 'tarefa' ? `${list.length} tarefas sugeridas adicionadas. Edite ou apague à vontade.` : 'Cronograma sugerido adicionado. Ajuste os horários.');
+}
+
+/* resumo */
+function resumoHTML() {
+  const c = cfg(), dd = daysUntil(c.data), people = allEntries().filter(e => e.type === 'g').flatMap(e => e.people.map(() => e.status || 'pendente'));
+  const conf = people.filter(s => s === 'confirmado').length, nao = people.filter(s => s === 'nao').length, pend = people.length - conf - nao;
+  const pads = data.padrinhos.reduce((n, e) => n + e.people.length, 0);
+  const tasks = ofType('tarefa'), done = tasks.filter(x => x.feito).length, now = today();
+  const next = tasks.filter(x => !x.feito).sort((a, b) => String(a.prazo || '9999').localeCompare(String(b.prazo || '9999'))).slice(0, 3);
+  const gastos = ofType('gasto'), prev = gastos.reduce((a, x) => a + (+x.previsto || 0), 0), pago = gastos.reduce((a, x) => a + (+x.pago || 0), 0), meta = +c.orcamento || 0;
+  const due = gastos.filter(x => (+x.previsto || 0) > (+x.pago || 0) && x.vencimento).sort((a, b) => a.vencimento.localeCompare(b.vencimento)).slice(0, 3);
+  const forn = ofType('fornecedor'), fok = forn.filter(x => x.status === 'Contratado' || x.status === 'Pago').length;
+  const when = dd == null ? 'Coloque a data para ver a contagem regressiva.' : dd > 1 ? `Faltam ${dd} dias` : dd === 1 ? 'É amanhã!' : dd === 0 ? 'É hoje!' : 'Casamento realizado';
+  const showCfg = plan.openCfg || !c.noivos || !c.data;
+  return `<div class="hero"><b>${esc(c.noivos || 'Nosso casamento')}</b><span>${[c.data ? fmtDate(c.data) : '', c.hora ? c.hora.replace(':', 'h') : '', c.local].filter(Boolean).map(esc).join(' · ') || 'Data, horário e local ainda não definidos'}</span><strong>${when}</strong></div>
+    <details class="look"${showCfg ? ' open' : ''} id="cfgBox"><summary>Dados do casamento</summary>${formHTML('config', 'Salvar dados')}</details>
+    <div class="cards">
+      <button class="card" data-go="convidados"><h3>Convidados</h3><span class="big">${people.length}<small style="font-size:13px;font-weight:500"> de 100</small></span><p>${conf} confirmados · ${pend} pendentes${nao ? ` · ${nao} não vão` : ''}</p><p>${pads} padrinhos</p></button>
+      <button class="card" data-go="tarefa"><h3>Tarefas</h3><span class="big">${done}/${tasks.length}</span><div class="barx"><i style="width:${tasks.length ? done / tasks.length * 100 : 0}%"></i></div>
+        <ul>${next.map(x => `<li${x.prazo && toDate(x.prazo) < now ? ' class="late"' : ''}>${esc(x.titulo)}${x.prazo ? ' · ' + fmtDate(x.prazo).slice(0, 5) : ''}</li>`).join('') || '<li>Nenhuma pendente</li>'}</ul></button>
+      <button class="card wide" data-go="gasto"><h3>Orçamento</h3><span class="big">${money(prev)}${meta ? `<small style="font-size:13px;font-weight:500"> de ${money(meta)}</small>` : ''}</span>
+        ${meta ? `<div class="barx"><i class="${prev > meta ? 'over' : ''}" style="width:${Math.min(100, prev / meta * 100)}%"></i></div>` : ''}<p>Pago ${money(pago)} · falta pagar ${money(Math.max(0, prev - pago))}</p>
+        ${due.length ? `<ul>${due.map(x => `<li${toDate(x.vencimento) < now ? ' class="late"' : ''}>${esc(x.item)} · ${money((+x.previsto || 0) - (+x.pago || 0))} até ${fmtDate(x.vencimento).slice(0, 5)}</li>`).join('')}</ul>` : ''}</button>
+      <button class="card" data-go="fornecedor"><h3>Fornecedores</h3><span class="big">${fok}/${forn.length}</span><p>contratados</p></button>
+      <button class="card" data-go="dia"><h3>Dia do casamento</h3><span class="big">${ofType('dia').length}</span><p>${ofType('dia').length === 1 ? 'horário' : 'horários'} no cronograma</p></button>
+      <button class="card wide" data-go="nota"><h3>Notas e ideias</h3><p>${ofType('nota').length ? ofType('nota').slice(0, 3).map(x => esc(x.titulo)).join(' · ') : 'Músicas, votos, inspirações, o que vier à cabeça.'}</p></button>
+    </div>`;
+}
+
+/* desenha a aba atual */
+function renderPlan(fromSync) {
+  document.querySelectorAll('#ptabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === plan.tab));
+  const body = $('planBody'), t = plan.tab, active = document.activeElement;
+  if (fromSync && body.contains(active) && active.matches('input,textarea,select')) {
+    /* alguém mudou algo enquanto você digita: atualiza só a lista */
+    const ul = $('plist'); if (ul) ul.innerHTML = rowsHTML(t) || '<li class="empty">Nada por aqui ainda.</li>';
+    const sm = $('psum'); if (sm) sm.innerHTML = sumHTML(t);
+    return;
+  }
+  if (t === 'resumo') {
+    if (!plan.edit) plan.draft = draftFrom(cfg(), 'config');
+    body.innerHTML = resumoHTML() + '<p class="msg" id="pmsg" role="status"></p>';
+    return;
+  }
+  const ed = plan.edit && plan.items.get(plan.edit), T = TYPES[t];
+  const list = ofType(t);
+  body.innerHTML = (ed ? `<div class="editing"><span>Editando</span><button type="button" data-pa="cancel">Cancelar</button></div>` : '') +
+    formHTML(t, ed ? 'Salvar alterações' : T.add, ed ? '<button type="button" class="ghost danger" data-pa="del">Apagar</button>' : '') +
+    '<p class="msg" id="pmsg" role="status"></p>' + `<div id="psum">${sumHTML(t)}</div>` +
+    `<ul class="list" id="plist">${rowsHTML(t) || '<li class="empty">Nada por aqui ainda.</li>'}</ul>` +
+    (!list.length && (t === 'tarefa' || t === 'dia') ? `<button type="button" class="suggest" data-pa="suggest">${t === 'tarefa' ? 'Adicionar tarefas sugeridas' : 'Usar cronograma sugerido'}</button>` : '');
+}
+function setPlanTab(t) { plan.tab = t; plan.edit = null; plan.draft = {}; renderPlan(); $('planBody').scrollTop = 0; }
+function openPlan(t = plan.tab) {
+  if (!$('sheet').hidden) closeSheet();
+  hideBar(); endMove(true);
+  setPlanTab(t); $('plan').hidden = false; document.body.classList.add('open'); layoutView();
+}
+function closePlan() { $('plan').hidden = true; plan.edit = null; if ($('sheet').hidden) document.body.classList.remove('open'); layoutView(); $('fabPlan').focus(); }
+
+$('planBody').addEventListener('input', e => { const k = e.target.dataset.k; if (k) plan.draft[k] = e.target.value; });
+$('planBody').addEventListener('change', e => {
+  const k = e.target.dataset.k; if (k) plan.draft[k] = e.target.value;
+  const id = e.target.dataset.done;
+  if (id) { const x = plan.items.get(id); if (x) putItems([{ ...x, feito: e.target.checked }]); }
+});
+$('planBody').addEventListener('toggle', e => { if (e.target.id === 'cfgBox') plan.openCfg = e.target.open; }, true);
+$('planBody').addEventListener('click', e => {
+  const seg = e.target.closest('[data-seg]');
+  if (seg) { plan.draft[seg.dataset.seg] = seg.dataset.v; seg.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === seg)); return; }
+  const go = e.target.closest('[data-go]');
+  if (go) { if (go.dataset.go === 'convidados') { closePlan(); openSheet('g'); } else setPlanTab(go.dataset.go); return; }
+  const op = e.target.closest('[data-open]');
+  if (op) { const x = plan.items.get(op.dataset.open); if (x) { plan.edit = x.id; plan.draft = draftFrom(x, x.tipo); renderPlan(); $('planBody').scrollTop = 0; } return; }
+  const pa = e.target.closest('[data-pa]')?.dataset.pa;
+  if (pa === 'cancel') { plan.edit = null; plan.draft = {}; renderPlan(); }
+  else if (pa === 'del') { const id = plan.edit; plan.edit = null; plan.draft = {}; dropItem(id); renderPlan(); pmsg('Apagado.'); }
+  else if (pa === 'suggest') addSuggestions(plan.tab);
+});
+$('planBody').addEventListener('submit', e => {
+  e.preventDefault();
+  const t = e.target.dataset.t, vals = readDraft(t), req = TYPES[t].fields.filter(f => /req/.test(f[3] || ''));
+  const miss = req.find(([k]) => !String(vals[k] ?? '').trim());
+  if (miss) { pmsg(`Preencha: ${miss[2]}.`); $(`pf-${t}-${miss[0]}`)?.focus(); return; }
+  if (t === 'config') { putItems([{ ...cfg(), ...vals, id: 'config', tipo: 'config' }]); plan.openCfg = false; renderPlan(); pmsg('Dados do casamento salvos.'); return; }
+  const old = plan.edit && plan.items.get(plan.edit);
+  const item = old ? { ...old, ...vals } : { id: uid(), tipo: t, ...vals, ...(t === 'tarefa' ? { feito: false } : {}), ...(t === 'fornecedor' && !vals.status ? { status: 'Pesquisando' } : {}) };
+  putItems([item]); plan.edit = null; plan.draft = {}; renderPlan(); pmsg(old ? 'Alterações salvas.' : 'Adicionado.');
+  if (matchMedia('(pointer: fine)').matches) $('planBody').querySelector('input,textarea')?.focus();
+});
+$('ptabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) setPlanTab(b.dataset.t); });
+$('fabPlan').addEventListener('click', () => openPlan());
+$('planClose').addEventListener('click', closePlan);
+
+/* nomes, data e contagem regressiva na placa de boas-vindas e no cabeçalho */
+function updateCouple() {
+  const c = cfg(), dd = daysUntil(c.data);
+  const sig = [c.noivos || '', c.data || ''].join('|');
+  if (SIGN.sig !== sig) { Object.assign(SIGN, { sig, names: c.noivos || '', date: c.data ? fmtDate(c.data) : '' }); signTex.userData.paint(); }
+  const line = [c.noivos, c.data ? fmtDate(c.data) : '', dd != null && dd > 0 ? `faltam ${dd} dias` : ''].filter(Boolean).join(' · ');
+  $('infoCouple').textContent = line; $('infoCouple').hidden = !line;
+  $('cntPlan').textContent = dd != null && dd > 0 ? `${dd} dias` : '';
+  document.title = c.noivos ? `Casamento de ${c.noivos}` : 'Casamento ao ar livre para 100 convidados';
+}
+
 /* com o painel aberto, a cena desloca o centro para a parte visível da tela */
 function layoutView() {
-  const w = innerWidth, h = innerHeight, sh = $('sheet');
-  if (sh.hidden) camera.clearViewOffset();
+  const w = innerWidth, h = innerHeight, sh = [$('sheet'), $('plan')].find(x => !x.hidden);
+  if (!sh) camera.clearViewOffset();
   else if (w < 800) camera.setViewOffset(w, h, 0, sh.offsetHeight * .5, w, h);
   else camera.setViewOffset(w, h, 208, 0, w, h);
   invalidate();
@@ -1433,6 +1858,7 @@ hot?.snapshot?.(() => ({ view: state.view, time: state.time, data: { guests: dat
 const boot = d => { setTime(d?.time); goTo(d?.view, true); restore(d?.data || loadSaved()); };
 renderForm();
 boot({});
+applyPlan(loadPlan());
 remote.init();
 if (hot?.ready) hot.ready(d => { if (d && Object.keys(d).length) boot(d); });
 

@@ -3,9 +3,11 @@
 Planejador visual de um casamento simples e econômico ao ar livre, com estrutura para 100 convidados.
 
 - `index.html`: o espaço em 3D interativo. Pelo botão **Convidados** você digita o nome e a pessoa aparece sentada numa cadeira (individual, casal lado a lado, ou família com até 3 filhos), escolhendo mulher ou homem (menina ou menino) e a aparência (pele, cabelo, cor do cabelo, roupa). Para trocar de lugar, toque em **Mover** na lista ou direto na pessoa na cena, e depois num lugar marcado. Pelo botão **Padrinhos** você coloca casais ou padrinhos individuais de pé ao lado do altar, do lado da noiva ou do noivo. O padre fica sob o arco.
+- **Planejar**: painel com o resumo do casamento (nomes, data, local, contagem regressiva), tarefas com prazo e responsável (com sugestões prontas), gastos com previsto, pago e vencimento contra o orçamento, fornecedores com situação, cronograma do dia hora a hora e notas livres. O nome do casal e a data aparecem na placa de boas-vindas da cena.
+- Cada convidado tem presença (pendente, confirmado, não vai), lado (noiva, noivo, ambos), telefone e observação; a lista tem filtros, busca e botão de copiar para mandar no WhatsApp.
 - `fotos.html`: galeria com fotos realistas da montagem vazia, renderizadas no Blender.
 
-A lista é compartilhada: fica no Supabase (projeto **convidados**, tabela `casamento_convidados`) e qualquer pessoa com o link vê e edita as mesmas pessoas, ao vivo, em qualquer aparelho. Se a conexão cair, a página continua funcionando e guarda uma cópia no navegador. O SQL que cria a tabela está em `supabase.sql`.
+Tudo é compartilhado: fica no Supabase (projeto **convidados**, tabelas `casamento_convidados` e `casamento_planejamento`) e qualquer pessoa com o link vê e edita as mesmas pessoas, ao vivo, em qualquer aparelho. Se a conexão cair, a página continua funcionando e guarda uma cópia no navegador. O SQL que cria a tabela está em `supabase.sql`.
 
 ## O que tem no espaço
 
