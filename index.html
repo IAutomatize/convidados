@@ -87,6 +87,14 @@ input[type=text]{width:100%;min-height:48px;padding:0 12px;border:1px solid var(
 .who b{display:block;font-weight:600}
 .who span{display:block;font-size:13px;color:var(--mute)}
 .rm{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--field);font-size:18px}
+.mv{flex:none;min-height:40px;padding:0 13px;border:0;border-radius:999px;background:var(--field);font-size:14px;font-weight:500}
+.hint{margin:6px 2px 0;font-size:13px;color:var(--mute)}
+#movebar{position:fixed;left:10px;right:10px;top:max(10px,env(safe-area-inset-top));z-index:8;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:14px;font-weight:500;font-size:15px}
+#movebar[hidden]{display:none}
+#movebar span{flex:1}
+#movebar button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--accbg);color:#fff;font-weight:600}
+#movebar button[hidden]{display:none}
+body.moving #info,body.moving #fabs,body.bar #info{display:none}
 .empty{padding:14px 2px;color:var(--mute);font-size:14px}
 .clear{margin:12px 0 0;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--mute);font-size:14px}
 .clear.warn{border-color:var(--accbg);color:var(--acc)}
@@ -100,6 +108,7 @@ body.open #fabs{display:none}
   #ctl{left:50%;right:auto;bottom:16px;transform:translateX(-50%);padding:0;overflow:visible}
   #fabs{right:16px;bottom:24px}
   #sheet{left:auto;top:16px;right:16px;bottom:16px;width:400px;max-height:none;border-radius:18px}
+  #movebar{left:50%;right:auto;top:16px;transform:translateX(-50%);width:min(560px,calc(100% - 32px))}
   .grab{display:none}
 }
 </style>
@@ -152,6 +161,8 @@ body.open #fabs{display:none}
   </button>
 </div>
 
+<div id="movebar" class="glass" role="status" hidden><span id="movemsg"></span><button id="movecancel" type="button">Cancelar</button></div>
+
 <section id="sheet" role="dialog" aria-label="Convidados e padrinhos" hidden>
   <div class="grab" aria-hidden="true"></div>
   <div class="sh-head">
@@ -165,6 +176,7 @@ body.open #fabs{display:none}
     <form id="form" novalidate></form>
     <p class="msg" id="msg" role="status"></p>
     <div class="meta"><b id="count"></b><label><input type="checkbox" id="names" checked> Mostrar nomes</label></div>
+    <p class="hint">Para trocar de lugar, toque em "Mover" ou direto na pessoa na cena, e depois num lugar marcado.</p>
     <ul class="list" id="list"></ul>
     <button type="button" class="clear" id="clear">Remover todos</button>
   </div>
@@ -694,15 +706,17 @@ const OUTFIT = {
   m: [['#e8a7ab', 'Rosa'], ['#8fb1d6', 'Azul'], ['#a5b89c', 'Verde-sálvia'], ['#b9a3d6', 'Lilás'], ['#c8735a', 'Terracota'], ['#e3c26a', 'Amarelo'], ['#2f3e5c', 'Azul-noite'], ['#7d2235', 'Marsala']],
 };
 const DRESS_LEN = [['curto', 'Vestido curto'], ['longo', 'Vestido longo']];
+const KID_HAIR = { h: [['curto', 'Curto'], ['cacheado', 'Cacheado'], ['raspado', 'Raspado']], m: [['longo', 'Longo'], ['coque', 'Coque'], ['chanel', 'Chanel'], ['cacheado', 'Cacheado']] };
+const KID_OUT = [['#f4f1ea', 'Branco'], ['#8fb1d6', 'Azul'], ['#a5b89c', 'Verde'], ['#e8a7ab', 'Rosa'], ['#e3c26a', 'Amarelo'], ['#5b6b8c', 'Azul-escuro']];
 const TIES = ['#7a1f2b', '#2a3d66', '#c9a24b', '#4c5a3e', '#d9d4cc'];
 const any = a => a[Math.floor(Math.random() * a.length)];
-function randomLook(sex, keep = {}) {
+function randomLook(sex, keep = {}, kid = false) {
   return {
     skin: keep.skin || any(SKINS)[0],
-    hair: any(HAIR[sex])[0],
-    hairColor: keep.hairColor || (Math.random() < .12 ? HAIRC[5][0] : any(HAIRC.slice(0, 5))[0]),
-    outfit: any(OUTFIT[sex])[0],
-    vestido: Math.random() < .5 ? 'curto' : 'longo',
+    hair: any((kid ? KID_HAIR : HAIR)[sex])[0],
+    hairColor: keep.hairColor || (!kid && Math.random() < .12 ? HAIRC[5][0] : any(HAIRC.slice(0, 5))[0]),
+    outfit: any(kid ? KID_OUT : OUTFIT[sex])[0],
+    vestido: !kid && Math.random() < .5 ? 'longo' : 'curto',
     tie: any(TIES),
   };
 }
@@ -725,6 +739,7 @@ function Body() {
     cyl(p, rt, rb, h, s, rot, col, seg = 18) { const g = new THREE.CylinderGeometry(rt, rb, h, seg); g.applyMatrix4(mtx(p, rot, s)); push(g, col); },
     box(p, w, h, d, rot, col) { const g = new THREE.BoxGeometry(w, h, d); g.applyMatrix4(mtx(p, rot)); push(g, col); },
     shell(p, phi0, phiL, th0, thL, s, rot, col) { const g = new THREE.SphereGeometry(1, 20, 12, phi0, phiL, th0, thL); g.applyMatrix4(mtx(p, rot, s)); push(g, col); },
+    raw(g) { parts.push(g); },
     geo() { return mergeGeometries(parts); },
   };
 }
@@ -772,13 +787,14 @@ function seatedGeo(P) {
     if (L.vestido === 'longo') b.cyl(pv(0, .28, -.38), .19, .21, .42, [1, 1, .42], null, out);
   }
   b.caps(pv(0, .76, .075), f ? .17 : .16, f ? .122 : .138, f ? [1.2, 1, .85] : [1.3, 1, .85], [.08, 0, 0], out);
-  if (f) for (const s of [-1, 1]) b.ball(pv(s * .052, .83, -.02), [.056, .048, .045], out, 10);
-  else {
+  if (f && !P.kid) for (const s of [-1, 1]) b.ball(pv(s * .052, .83, -.02), [.056, .048, .045], out, 10);
+  else if (!f && !P.kid) {
     b.box(pv(0, .86, -.047), .075, .17, .01, [.08, 0, 0], '#f4f2ee');
     b.box(pv(0, .85, -.054), .028, .15, .012, [.08, 0, 0], L.tie);
   }
   b.cyl(pv(0, .975, .08), .04, .044, .1, null, null, skin, 12);
-  head(b, pv(0, 1.095, .075), L, P.sex);
+  if (P.kid) { const hb = Body(); head(hb, pv(0, 0, 0), L, P.sex); const hg = hb.geo(); hg.scale(1.3, 1.3, 1.3); hg.translate(0, 1.12, .075); b.raw(hg); }
+  else head(b, pv(0, 1.095, .075), L, P.sex);
   const sh = f ? .17 : .185, arm = f ? skin : out;
   for (const s of [-1, 1]) {
     b.ball(pv(s * sh, .905, .08), f ? [.055, .05, .055] : [.072, .062, .072], arm, 10);
@@ -786,7 +802,9 @@ function seatedGeo(P) {
     b.limb(S, E, f ? .037 : .05, arm); b.limb(E, W, f ? .032 : .045, arm);
     b.ball(pv(s * .14, .64, -.235), [.032, .024, .05], skin, 8);
   }
-  return b.geo();
+  const g = b.geo();
+  if (P.kid) { g.translate(0, -.47, -.05); g.scale(.58, .58, .58); g.translate(0, .47, .05); }
+  return g;
 }
 function standingGeo(P) {
   const L = P.look, f = P.sex === 'm', b = Body(), out = L.outfit, skin = L.skin;
@@ -854,10 +872,10 @@ function personObj(P, pose, x, z, ry) {
   const g = new THREE.Group();
   const mesh = new THREE.Mesh(pose === 'sit' ? seatedGeo(P) : standingGeo(P), M.person);
   mesh.castShadow = mesh.receiveShadow = true;
-  if (P.sex === 'm') mesh.scale.setScalar(.96);
+  if (P.sex === 'm' && !P.kid) mesh.scale.setScalar(.96);
   g.add(mesh);
   const lab = labelSprite(short(P.name));
-  lab.position.set(0, pose === 'sit' ? 1.36 : 1.86, 0); lab.visible = data.showNames;
+  lab.position.set(0, pose === 'sit' ? (P.kid ? 1.0 : 1.36) : 1.86, 0); lab.visible = data.showNames;
   g.add(lab);
   g.position.set(x, 0, z); g.rotation.y = ry; g.userData.label = lab;
   scene.add(g);
@@ -979,7 +997,7 @@ function freeSpots(side, n) {
 }
 function spotOf(e, i) { return e.type === 'g' ? SEATS[e.slots[i]] : SPOTS[e.side][e.slots[i]]; }
 function showEntry(e) {
-  const list = e.people.map((P, i) => { const s = spotOf(e, i); return personObj(P, e.type === 'g' ? 'sit' : 'stand', s.x, s.z, s.ry); });
+  const list = e.people.map((P, i) => { const s = spotOf(e, i), g = personObj(P, e.type === 'g' ? 'sit' : 'stand', s.x, s.z, s.ry); g.userData.id = e.id; return g; });
   objs.set(e.id, list);
 }
 function hideEntry(id) {
@@ -990,7 +1008,7 @@ function hideEntry(id) {
   objs.delete(id);
 }
 function valid(e, type) {
-  if (!e || !Array.isArray(e.people) || !Array.isArray(e.slots) || e.people.length !== e.slots.length || e.people.length < 1 || e.people.length > 2) return false;
+  if (!e || !Array.isArray(e.people) || !Array.isArray(e.slots) || e.people.length !== e.slots.length || e.people.length < 1 || e.people.length > (type === 'g' ? 5 : 2)) return false;
   return e.slots.every(i => Number.isInteger(i) && (type === 'g' ? i >= 0 && i < 100 : i >= 0 && i < 20 && (e.side === 'noiva' || e.side === 'noivo')));
 }
 function restore(d) {
@@ -1016,37 +1034,42 @@ function focusEntry(e) {
 }
 
 /* formulário */
-const form = { tab: 'g', kind: 'single', side: 'noiva', open: [false, false], p: [] };
-const newPerson = sex => ({ name: '', sex, look: randomLook(sex) });
-form.p = [newPerson('m'), newPerson('h')];
-const SEX = [['m', 'Mulher'], ['h', 'Homem']];
+const form = { tab: 'g', kind: 'single', side: 'noiva', kids: 0, open: [], p: [] };
+const newPerson = (sex, kid = false) => ({ name: '', sex, kid, look: randomLook(sex, {}, kid) });
+form.p = [newPerson('m'), newPerson('h'), newPerson('m', true), newPerson('h', true), newPerson('m', true)];
+const SEX = [['m', 'Mulher'], ['h', 'Homem']], KID_SEX = [['m', 'Menina'], ['h', 'Menino']];
+const joinNames = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1];
+function formPeople() {
+  const adults = form.kind === 'casal' ? [0, 1] : [0], kids = form.tab === 'g' ? [2, 3, 4].slice(0, form.kids) : [];
+  return [...adults, ...kids];
+}
 function personHTML(i) {
-  const p = form.p[i], L = p.look, two = form.kind === 'casal', g = form.tab === 'g';
-  const legend = two ? `Pessoa ${i + 1}` : (g ? 'Convidado' : 'Padrinho ou madrinha');
-  const ph = g ? (i ? 'Nome do acompanhante (opcional)' : 'Nome do convidado') : (i ? 'Nome (opcional)' : 'Nome');
+  const p = form.p[i], L = p.look, two = form.kind === 'casal', g = form.tab === 'g', kid = p.kid;
+  const legend = kid ? `Criança ${i - 1}` : two ? `Pessoa ${i + 1}` : (g ? 'Convidado' : 'Padrinho ou madrinha');
+  const ph = kid ? 'Nome da criança (opcional)' : g ? (i ? 'Nome do acompanhante (opcional)' : 'Nome do convidado') : (i ? 'Nome (opcional)' : 'Nome');
   const sw = (key, list) => list.map(([c, n]) => `<button type="button" class="sw" style="background:${c}" data-a="${key}" data-i="${i}" data-v="${c}" aria-label="${n}" aria-pressed="${L[key] === c}"></button>`).join('');
   const chips = (key, list) => list.map(([v, n]) => `<button type="button" class="chip" data-a="${key}" data-i="${i}" data-v="${v}" aria-pressed="${L[key] === v}">${n}</button>`).join('');
   return `<fieldset><legend>${legend}</legend>
     <label class="f" for="nm${i}">Nome</label>
     <input type="text" id="nm${i}" data-i="${i}" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="${ph}" value="${esc(p.name)}">
-    <div class="seg sm" role="group" aria-label="Sexo">${SEX.map(([v, n]) => `<button type="button" data-a="sex" data-i="${i}" data-v="${v}" aria-pressed="${p.sex === v}">${n}</button>`).join('')}</div>
+    <div class="seg sm" role="group" aria-label="Sexo">${(kid ? KID_SEX : SEX).map(([v, n]) => `<button type="button" data-a="sex" data-i="${i}" data-v="${v}" aria-pressed="${p.sex === v}">${n}</button>`).join('')}</div>
     <details class="look" data-i="${i}"${form.open[i] ? ' open' : ''}><summary><span class="dots"><i style="background:${L.skin}"></i><i style="background:${L.hairColor}"></i><i style="background:${L.outfit}"></i></span>Aparência</summary>
       <p class="lbl">Pele</p><div class="row">${sw('skin', SKINS)}</div>
-      <p class="lbl">Cabelo</p><div class="row">${chips('hair', HAIR[p.sex])}</div>
-      <p class="lbl">Cor do cabelo</p><div class="row">${sw('hairColor', HAIRC)}</div>
-      <p class="lbl">${p.sex === 'h' ? 'Terno' : 'Vestido'}</p><div class="row">${sw('outfit', OUTFIT[p.sex])}</div>
-      ${p.sex === 'm' && g ? `<div class="row" style="margin-top:10px">${chips('vestido', DRESS_LEN)}</div>` : ''}
+      <p class="lbl">Cabelo</p><div class="row">${chips('hair', (kid ? KID_HAIR : HAIR)[p.sex])}</div>
+      <p class="lbl">Cor do cabelo</p><div class="row">${sw('hairColor', kid ? HAIRC.slice(0, 5) : HAIRC)}</div>
+      <p class="lbl">${kid ? 'Roupa' : p.sex === 'h' ? 'Terno' : 'Vestido'}</p><div class="row">${sw('outfit', kid ? KID_OUT : OUTFIT[p.sex])}</div>
+      ${p.sex === 'm' && g && !kid ? `<div class="row" style="margin-top:10px">${chips('vestido', DRESS_LEN)}</div>` : ''}
       <button type="button" class="chip rand" data-a="rand" data-i="${i}">Sortear aparência</button>
     </details></fieldset>`;
 }
 function renderForm() {
-  const g = form.tab === 'g', two = form.kind === 'casal';
-  const segs = (key, list) => `<div class="seg" role="group">${list.map(([v, n]) => `<button type="button" data-a="${key}" data-v="${v}" aria-pressed="${form[key] === v}">${n}</button>`).join('')}</div>`;
+  const g = form.tab === 'g', two = form.kind === 'casal', fam = g && form.kids > 0;
+  const segs = (key, list, label) => `${label ? `<p class="lbl">${label}</p>` : ''}<div class="seg" role="group"${label ? ` aria-label="${label}"` : ''}>${list.map(([v, n]) => `<button type="button" data-a="${key}" data-v="${v}" aria-pressed="${String(form[key]) === v}">${n}</button>`).join('')}</div>`;
   $('form').innerHTML =
     segs('kind', [['single', 'Individual'], ['casal', 'Casal']]) +
-    (g ? '' : segs('side', [['noiva', 'Lado da noiva'], ['noivo', 'Lado do noivo']])) +
-    personHTML(0) + (two ? personHTML(1) : '') +
-    `<button type="submit" class="primary">${g ? (two ? 'Sentar o casal' : 'Sentar convidado') : (two ? 'Colocar o casal no altar' : 'Colocar no altar')}</button>`;
+    (g ? segs('kids', [['0', 'Sem filhos'], ['1', '1 filho'], ['2', '2'], ['3', '3']], 'Filhos que vêm junto') : segs('side', [['noiva', 'Lado da noiva'], ['noivo', 'Lado do noivo']])) +
+    formPeople().map(personHTML).join('') +
+    `<button type="submit" class="primary">${g ? (fam ? 'Sentar a família' : two ? 'Sentar o casal' : 'Sentar convidado') : (two ? 'Colocar o casal no altar' : 'Colocar no altar')}</button>`;
   document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === form.tab));
 }
 function msg(t) { $('msg').textContent = t; }
@@ -1061,28 +1084,30 @@ function refresh() {
   $('count').textContent = g ? `${seated} de 100 lugares ocupados` : `${pad} ${pad === 1 ? 'padrinho' : 'padrinhos'} no altar`;
   $('list').innerHTML = list.length ? list.map(e => `<li>
       <button class="who" data-focus="${e.id}"><span class="dots">${e.people.map(p => `<i style="background:${esc(p.look.outfit)}"></i>`).join('')}</span>
-        <span><b>${esc(e.people.map(p => p.name).join(' e '))}</b><span>${placeName(e, 0)}</span></span></button>
-      <button class="rm" data-rm="${e.id}" aria-label="Remover ${esc(e.people.map(p => p.name).join(' e '))}">×</button></li>`).join('')
+        <span><b>${esc(joinNames(e.people.map(p => p.name)))}</b><span>${placeName(e, 0)}</span></span></button>
+      <button class="mv" data-mv="${e.id}" aria-label="Mudar de lugar: ${esc(joinNames(e.people.map(p => p.name)))}">Mover</button>
+      <button class="rm" data-rm="${e.id}" aria-label="Remover ${esc(joinNames(e.people.map(p => p.name)))}">×</button></li>`).join('')
     : `<li class="empty">${g ? 'Nenhum convidado ainda. Digite um nome acima.' : 'Nenhum padrinho ainda.'}</li>`;
   $('clear').hidden = !list.length; $('clear').classList.remove('warn'); $('clear').textContent = 'Remover todos';
 }
 function submit(ev) {
   ev.preventDefault();
-  const g = form.tab === 'g', n = form.kind === 'casal' ? 2 : 1;
+  const g = form.tab === 'g', idx = formPeople(), n = idx.length;
   if (!form.p[0].name.trim()) { msg('Escreva o nome primeiro.'); $('nm0')?.focus(); return; }
-  const people = form.p.slice(0, n).map((p, i) => ({
-    name: (p.name.trim() || (g ? 'Acompanhante' : (p.sex === 'm' ? 'Madrinha' : 'Padrinho'))).slice(0, 40),
-    sex: p.sex, look: { ...p.look },
-  }));
+  const people = idx.map(i => {
+    const p = form.p[i];
+    const name = p.name.trim() || (p.kid ? (p.sex === 'm' ? 'Menina' : 'Menino') : g ? 'Acompanhante' : (p.sex === 'm' ? 'Madrinha' : 'Padrinho'));
+    return p.kid ? { name: name.slice(0, 40), sex: p.sex, kid: true, look: { ...p.look } } : { name: name.slice(0, 40), sex: p.sex, look: { ...p.look } };
+  });
   const slots = g ? freeSeats(n) : freeSpots(form.side, n);
-  if (!slots) { msg(g ? (n === 2 ? 'Não há mais dois lugares juntos livres.' : 'Todos os 100 lugares já estão ocupados.') : 'Não há mais espaço desse lado do altar.'); return; }
+  if (!slots) { msg(g ? (n > 1 ? `Não há mais ${n} lugares juntos livres.` : 'Todos os 100 lugares já estão ocupados.') : 'Não há mais espaço desse lado do altar.'); return; }
   const e = { id: uid(), type: g ? 'g' : 'p', kind: form.kind, people, slots };
   if (!g) e.side = form.side;
   (g ? data.guests : data.padrinhos).push(e);
   showEntry(e); renderer.shadowMap.needsUpdate = true; save(); refresh();
-  msg(`${people.map(p => p.name).join(' e ')} ${g ? (n === 2 ? 'sentaram' : 'sentou') : (n === 2 ? 'estão' : 'está')} ${g ? 'na ' + placeName(e, 0).toLowerCase() : 'no ' + placeName(e, 0).toLowerCase()}.`);
+  msg(`${joinNames(people.map(p => p.name))} ${g ? (n > 1 ? 'sentaram' : 'sentou') : (n > 1 ? 'estão' : 'está')} ${g ? 'na ' + placeName(e, 0).toLowerCase() : 'no ' + placeName(e, 0).toLowerCase()}.`);
   focusEntry(e);
-  form.p.forEach(p => { p.name = ''; p.look = randomLook(p.sex); });
+  form.p.forEach(p => { p.name = ''; p.look = randomLook(p.sex, {}, p.kid); });
   renderForm();
   if (matchMedia('(pointer: fine)').matches) $('nm0')?.focus(); else document.activeElement?.blur();
 }
@@ -1093,15 +1118,17 @@ $('form').addEventListener('click', e => {
   const b = e.target.closest('button[data-a]'); if (!b) return;
   const a = b.dataset.a, v = b.dataset.v, p = form.p[b.dataset.i];
   if (a === 'kind' || a === 'side') form[a] = v;
-  else if (a === 'sex') { if (p.sex !== v) { p.sex = v; p.look = randomLook(v, { skin: p.look.skin, hairColor: p.look.hairColor }); } }
-  else if (a === 'rand') p.look = randomLook(p.sex);
+  else if (a === 'kids') form.kids = +v;
+  else if (a === 'sex') { if (p.sex !== v) { p.sex = v; p.look = randomLook(v, { skin: p.look.skin, hairColor: p.look.hairColor }, p.kid); } }
+  else if (a === 'rand') p.look = randomLook(p.sex, {}, p.kid);
   else p.look[a] = v;
   renderForm();
   document.querySelector(`[data-a="${a}"][data-v="${CSS.escape(v || '')}"]${b.dataset.i != null ? `[data-i="${b.dataset.i}"]` : ''}`)?.focus();
 });
 $('list').addEventListener('click', e => {
-  const rm = e.target.closest('[data-rm]'), fo = e.target.closest('[data-focus]');
-  if (rm) {
+  const rm = e.target.closest('[data-rm]'), fo = e.target.closest('[data-focus]'), mv = e.target.closest('[data-mv]');
+  if (mv) startMove(mv.dataset.mv);
+  else if (rm) {
     const id = rm.dataset.rm;
     data.guests = data.guests.filter(x => x.id !== id); data.padrinhos = data.padrinhos.filter(x => x.id !== id);
     hideEntry(id); renderer.shadowMap.needsUpdate = true; save(); refresh(); msg('Removido.');
@@ -1126,7 +1153,7 @@ $('names').addEventListener('change', e => {
 });
 
 /* abrir e fechar o painel */
-function setTab(t) { form.tab = t; form.kind = 'single'; renderForm(); refresh(); msg(''); }
+function setTab(t) { form.tab = t; form.kind = 'single'; form.kids = 0; renderForm(); refresh(); msg(''); }
 function openSheet(t) {
   setTab(t); $('sheet').hidden = false; document.body.classList.add('open'); layoutView();
   if (matchMedia('(pointer: fine)').matches) $('nm0')?.focus();
@@ -1136,7 +1163,98 @@ $('fabG').addEventListener('click', () => openSheet('g'));
 $('fabP').addEventListener('click', () => openSheet('p'));
 $('close').addEventListener('click', closeSheet);
 document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
-addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sheet').hidden) closeSheet(); });
+addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (moveState) endMove(); else if (!$('sheet').hidden) closeSheet(); });
+
+/* mudar de lugar: toque numa pessoa (ou em "Mover" na lista) e depois num lugar marcado */
+let moveState = null, markers = null, barTimer = 0;
+const markerGeo = new THREE.CylinderGeometry(.2, .2, .03, 32);
+const markerMat = new THREE.MeshBasicMaterial({ color: 0xf06b85, transparent: true, opacity: .9, toneMapped: false });
+const findEntry = id => [...data.guests, ...data.padrinhos].find(x => x.id === id);
+function targetsFor(e) {
+  const n = e.people.length, out = [];
+  if (e.type === 'g') {
+    const used = new Set(data.guests.filter(x => x.id !== e.id).flatMap(x => x.slots));
+    for (let r = 0; r < 10; r++) for (const s of [0, 1]) for (let k = 0; k <= 5 - n; k++) {
+      const idx = Array.from({ length: n }, (_, j) => r * 10 + s * 5 + k + j);
+      if (idx.every(i => !used.has(i))) out.push({ slots: idx });
+    }
+  } else for (const side of ['noiva', 'noivo']) {
+    const used = new Set(data.padrinhos.filter(x => x.id !== e.id && x.side === side).flatMap(x => x.slots));
+    for (let r = 0; r < 4; r++) for (let c = 0; c <= 5 - n; c++) {
+      const idx = Array.from({ length: n }, (_, j) => r * 5 + c + j);
+      if (idx.every(i => !used.has(i))) out.push({ side, slots: idx });
+    }
+  }
+  return out;
+}
+function bar(text, cancel) {
+  clearTimeout(barTimer);
+  $('movemsg').textContent = text; $('movecancel').hidden = !cancel; $('movebar').hidden = false; document.body.classList.add('bar');
+  if (!cancel) barTimer = setTimeout(() => { $('movebar').hidden = true; document.body.classList.remove('bar'); }, 2800);
+}
+function startMove(id) {
+  const e = findEntry(id); if (!e) return;
+  if (!$('sheet').hidden) closeSheet();
+  endMove(true);
+  const T = targetsFor(e), o = new THREE.Object3D(), n = e.people.length;
+  /* um ponto por lugar livre; o toque escolhe o grupo de lugares mais centrado nele */
+  const cells = new Map();
+  T.forEach((t, ti) => t.slots.forEach((k, j) => {
+    const key = (t.side || '') + k;
+    if (!cells.has(key)) cells.set(key, { side: t.side, k, opts: [] });
+    cells.get(key).opts.push({ ti, off: Math.abs(j - (n - 1) / 2) });
+  }));
+  const list = [...cells.values()];
+  list.forEach(c => { c.best = c.opts.sort((a, b) => a.off - b.off)[0].ti; });
+  moveState = { id, targets: T, cells: list };
+  markers = new THREE.InstancedMesh(markerGeo, markerMat, Math.max(1, list.length)); markers.count = list.length;
+  list.forEach((c, i) => {
+    const p = e.type === 'g' ? SEATS[c.k] : SPOTS[c.side][c.k];
+    o.position.set(p.x, e.type === 'g' ? .5 : .04, p.z); o.updateMatrix(); markers.setMatrixAt(i, o.matrix);
+  });
+  markers.renderOrder = 4; scene.add(markers);
+  document.body.classList.add('moving');
+  const who = joinNames(e.people.map(p => p.name));
+  bar(T.length ? `Toque num lugar marcado para levar ${who}.` : `Não há outro lugar livre para ${who}.`, true);
+  const tall = camera.aspect < 1;
+  if (e.type === 'g') fly(V(0, tall ? 17 : 12, tall ? 8.5 : 10), V(0, 0, 4.2));
+  else fly(V(0, tall ? 15 : 8.5, tall ? .5 : 2.6), V(0, 0, -2.5));
+  unpressViews(); invalidate();
+}
+function endMove(silent) {
+  if (markers) { scene.remove(markers); markers.dispose(); markers = null; }
+  moveState = null; document.body.classList.remove('moving');
+  if (!silent) { $('movebar').hidden = true; document.body.classList.remove('bar'); }
+  invalidate();
+}
+function doMove(t) {
+  const e = findEntry(moveState.id); if (!e) return endMove();
+  e.slots = t.slots; if (e.type === 'p') e.side = t.side;
+  hideEntry(e.id); showEntry(e); renderer.shadowMap.needsUpdate = true; save(); refresh();
+  endMove(true);
+  bar(`${joinNames(e.people.map(p => p.name))} ${e.people.length > 1 ? 'foram' : 'foi'} para ${e.type === 'g' ? 'a ' : 'o '}${placeName(e, 0).toLowerCase()}.`, false);
+}
+$('movecancel').addEventListener('click', () => endMove());
+{
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), cv = renderer.domElement;
+  let down = null;
+  cv.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+  cv.addEventListener('pointerup', e => {
+    const d = down; down = null;
+    if (!d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8 || performance.now() - d.t > 600) return;
+    const r = cv.getBoundingClientRect();
+    ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    if (moveState) {
+      const h = markers && ray.intersectObject(markers, false)[0];
+      if (h && h.instanceId != null) doMove(moveState.targets[moveState.cells[h.instanceId].best]);
+      return;
+    }
+    const h = ray.intersectObjects([...objs.values()].flat(), true)[0];
+    let o = h?.object; while (o && !o.userData.id) o = o.parent;
+    if (o) startMove(o.userData.id);
+  });
+}
 
 /* com o painel aberto, a cena desloca o centro para a parte visível da tela */
 function layoutView() {

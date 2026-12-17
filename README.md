@@ -2,7 +2,7 @@
 
 Planejador visual de um casamento simples e econômico ao ar livre, com estrutura para 100 convidados.
 
-- `index.html`: o espaço em 3D interativo. Pelo botão **Convidados** você digita o nome e a pessoa aparece sentada numa cadeira (individual ou casal lado a lado), escolhendo mulher ou homem e a aparência (pele, cabelo, cor do cabelo, roupa). Pelo botão **Padrinhos** você coloca casais ou padrinhos individuais de pé ao lado do altar, do lado da noiva ou do noivo. O padre fica sob o arco.
+- `index.html`: o espaço em 3D interativo. Pelo botão **Convidados** você digita o nome e a pessoa aparece sentada numa cadeira (individual, casal lado a lado, ou família com até 3 filhos), escolhendo mulher ou homem (menina ou menino) e a aparência (pele, cabelo, cor do cabelo, roupa). Para trocar de lugar, toque em **Mover** na lista ou direto na pessoa na cena, e depois num lugar marcado. Pelo botão **Padrinhos** você coloca casais ou padrinhos individuais de pé ao lado do altar, do lado da noiva ou do noivo. O padre fica sob o arco.
 - `fotos.html`: galeria com fotos realistas da montagem vazia, renderizadas no Blender.
 
 As listas ficam salvas no navegador de quem usa (localStorage): cada aparelho tem a sua.
