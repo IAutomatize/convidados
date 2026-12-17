@@ -184,6 +184,7 @@ body.open #fabs{display:none}
     <p class="msg" id="msg" role="status"></p>
     <div class="meta"><b id="count"></b><label><input type="checkbox" id="names" checked> Mostrar nomes</label></div>
     <p class="hint">Para trocar de lugar, toque em "Mover" ou direto na pessoa na cena, e depois num lugar marcado.</p>
+    <p class="hint" id="sync"></p>
     <ul class="list" id="list"></ul>
     <button type="button" class="clear" id="clear">Remover todos</button>
   </div>
@@ -986,56 +987,121 @@ document.querySelectorAll('#time button').forEach(b => b.addEventListener('click
    ===================================================================== */
 const KEY = 'casamento-convidados:v1';
 const data = { guests: [], padrinhos: [], showNames: true };
-const objs = new Map();
+const objs = new Map(), drawn = new Map();
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {} }
 function loadSaved() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; } }
+const allEntries = () => [...data.guests, ...data.padrinhos];
 
-function freeSeats(n) {
-  const used = new Set(data.guests.flatMap(g => g.slots));
-  for (let r = 0; r < 10; r++) for (const s of [0, 1]) for (let k = 0; k <= 5 - n; k++) {
-    const idx = Array.from({ length: n }, (_, j) => r * 10 + s * 5 + k + j);
+function firstFree(used, n, type) {
+  const g = type === 'g';
+  for (let r = 0; r < (g ? 10 : 4); r++) for (const s of g ? [0, 1] : [0]) for (let k = 0; k <= 5 - n; k++) {
+    const idx = Array.from({ length: n }, (_, j) => (g ? r * 10 + s * 5 : r * 5) + k + j);
     if (idx.every(i => !used.has(i))) return idx;
   }
   return null;
 }
-function freeSpots(side, n) {
-  const used = new Set(data.padrinhos.filter(p => p.side === side).flatMap(p => p.slots));
-  for (let r = 0; r < 4; r++) for (let c = 0; c <= 5 - n; c++) {
-    const idx = Array.from({ length: n }, (_, j) => r * 5 + c + j);
-    if (idx.every(i => !used.has(i))) return idx;
-  }
-  return null;
-}
+const freeSeats = n => firstFree(new Set(data.guests.flatMap(g => g.slots)), n, 'g');
+const freeSpots = (side, n) => firstFree(new Set(data.padrinhos.filter(p => p.side === side).flatMap(p => p.slots)), n, 'p');
 function spotOf(e, i) { return e.type === 'g' ? SEATS[e.slots[i]] : SPOTS[e.side][e.slots[i]]; }
+const sig = e => JSON.stringify([e.side, e.slots, e.people]);
 function showEntry(e) {
   const list = e.people.map((P, i) => { const s = spotOf(e, i), g = personObj(P, e.type === 'g' ? 'sit' : 'stand', s.x, s.z, s.ry); g.userData.id = e.id; return g; });
-  objs.set(e.id, list);
+  objs.set(e.id, list); drawn.set(e.id, sig(e));
 }
 function hideEntry(id) {
   for (const g of objs.get(id) || []) {
     g.traverse(o => { o.geometry?.dispose?.(); if (o.material?.map) { o.material.map.dispose(); o.material.dispose(); } });
     scene.remove(g);
   }
-  objs.delete(id);
+  objs.delete(id); drawn.delete(id);
 }
 function valid(e, type) {
-  if (!e || !Array.isArray(e.people) || !Array.isArray(e.slots) || e.people.length !== e.slots.length || e.people.length < 1 || e.people.length > (type === 'g' ? 5 : 2)) return false;
+  if (!e || typeof e.id !== 'string' || !Array.isArray(e.people) || !Array.isArray(e.slots) || e.people.length !== e.slots.length || e.people.length < 1 || e.people.length > (type === 'g' ? 5 : 2)) return false;
+  if (!e.people.every(p => p && typeof p.name === 'string' && p.look && typeof p.look === 'object')) return false;
   return e.slots.every(i => Number.isInteger(i) && (type === 'g' ? i >= 0 && i < 100 : i >= 0 && i < 20 && (e.side === 'noiva' || e.side === 'noivo')));
 }
-function restore(d) {
-  for (const id of [...objs.keys()]) hideEntry(id);
-  data.guests = []; data.padrinhos = [];
-  data.showNames = d?.showNames !== false;
-  const usedG = new Set(), usedP = { noiva: new Set(), noivo: new Set() };
-  for (const e of d?.guests || []) if (valid(e, 'g') && e.slots.every(i => !usedG.has(i))) { e.type = 'g'; e.slots.forEach(i => usedG.add(i)); data.guests.push(e); }
-  for (const e of d?.padrinhos || []) if (valid(e, 'p') && e.slots.every(i => !usedP[e.side].has(i))) { e.type = 'p'; e.slots.forEach(i => usedP[e.side].add(i)); data.padrinhos.push(e); }
-  [...data.guests, ...data.padrinhos].forEach(showEntry);
-  $('names').checked = data.showNames;
-  renderer.shadowMap.needsUpdate = true;
-  refresh();
+/* junta a lista (do banco ou deste aparelho), resolve dois grupos no mesmo lugar e redesenha só o que mudou */
+function applyEntries(list, fromServer) {
+  list = list.filter(e => e && (e.type === 'g' || e.type === 'p') && valid(e, e.type))
+    .sort((a, b) => String(a.created || '').localeCompare(String(b.created || '')) || a.id.localeCompare(b.id));
+  const usedG = new Set(), usedP = { noiva: new Set(), noivo: new Set() }, keep = [], fixes = [];
+  for (const e of list) {
+    const used = e.type === 'g' ? usedG : usedP[e.side];
+    if (!e.slots.every(i => !used.has(i))) {
+      const s = firstFree(used, e.people.length, e.type);
+      if (!s) continue;
+      e.slots = s; fixes.push(e);
+    }
+    e.slots.forEach(i => used.add(i)); keep.push(e);
+  }
+  const ids = new Set(keep.map(e => e.id));
+  for (const id of [...objs.keys()]) if (!ids.has(id)) hideEntry(id);
+  for (const e of keep) if (drawn.get(e.id) !== sig(e)) { hideEntry(e.id); showEntry(e); }
+  data.guests = keep.filter(e => e.type === 'g'); data.padrinhos = keep.filter(e => e.type === 'p');
+  renderer.shadowMap.needsUpdate = true; save(); refresh();
+  if (moveState && !findEntry(moveState.id)) endMove();
+  if (fromServer && fixes.length) remote.upsert(fixes);
 }
+function restore(d) {
+  data.showNames = d?.showNames !== false; $('names').checked = data.showNames;
+  applyEntries([...(d?.guests || []).map(e => ({ ...e, type: 'g' })), ...(d?.padrinhos || []).map(e => ({ ...e, type: 'p' }))]);
+}
+
+/* lista compartilhada no Supabase: cada grupo é uma linha; qualquer mudança avisa os outros aparelhos */
+const SB_URL = 'https://twexysrcryleebelrooo.supabase.co', SB_KEY = 'sb_publishable_Iy92X9IXv4yhJfII_fEAOg_22yUxzZ7', TABLE = 'casamento_convidados';
+const toRow = e => ({ id: e.id, tipo: e.type, dados: { kind: e.kind, side: e.side ?? null, people: e.people, slots: e.slots } });
+const fromRow = r => ({ id: r.id, type: r.tipo, created: r.criado_em, kind: r.dados?.kind, side: r.dados?.side ?? undefined, people: r.dados?.people, slots: r.dados?.slots });
+function syncNote(t) { $('sync').textContent = t; }
+const remote = {
+  sb: null, timer: 0, pending: new Map(), deleting: new Set(),
+  async init() {
+    if (SB_KEY.startsWith('__')) return syncNote('Lista salva só neste aparelho.');
+    syncNote('Conectando à lista compartilhada…');
+    try {
+      const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm');
+      this.sb = createClient(SB_URL, SB_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
+      const rows = await this.fetch(), local = allEntries();
+      if (!rows.length && local.length) await this.upsert(local);
+      else applyEntries(rows.map(fromRow), true);
+      this.sb.channel('lista-casamento').on('postgres_changes', { event: '*', schema: 'public', table: TABLE }, () => this.later()).subscribe();
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) this.later(); });
+      syncNote('Lista compartilhada: quem abrir o link vê e edita as mesmas pessoas, ao vivo.');
+    } catch (err) {
+      console.warn('Supabase:', err); this.sb = null;
+      syncNote('Sem conexão com a lista compartilhada. Por enquanto, salvando só neste aparelho.');
+    }
+  },
+  async fetch() {
+    const { data: rows, error } = await this.sb.from(TABLE).select('id,tipo,dados,criado_em').order('criado_em');
+    if (error) throw error;
+    return rows;
+  },
+  later() {
+    if (!this.sb) return;
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => this.fetch().then(rows => {
+      const list = rows.map(fromRow).filter(e => !this.deleting.has(e.id));
+      for (const e of this.pending.values()) if (!list.some(x => x.id === e.id)) list.push(e);
+      applyEntries(list, true);
+    }, err => console.warn(err)), 200);
+  },
+  async upsert(list) {
+    if (!this.sb || !list.length) return;
+    list.forEach(e => this.pending.set(e.id, e));
+    const { error } = await this.sb.from(TABLE).upsert(list.map(toRow));
+    list.forEach(e => this.pending.delete(e.id));
+    if (error) { console.warn(error); msg('Não consegui salvar na lista compartilhada. Confira a internet e tente de novo.'); }
+  },
+  async remove(ids) {
+    if (!this.sb || !ids.length) return;
+    ids.forEach(id => this.deleting.add(id));
+    const { error } = await this.sb.from(TABLE).delete().in('id', ids);
+    ids.forEach(id => this.deleting.delete(id));
+    if (error) { console.warn(error); msg('Não consegui remover da lista compartilhada.'); }
+  },
+};
 function focusEntry(e) {
   const s = spotOf(e, 0), s2 = spotOf(e, e.slots.length - 1);
   const cx = (s.x + s2.x) / 2, cz = (s.z + s2.z) / 2, ry = s.ry, sit = e.type === 'g';
@@ -1114,10 +1180,10 @@ function submit(ev) {
   });
   const slots = g ? freeSeats(n) : freeSpots(form.side, n);
   if (!slots) { msg(g ? (n > 1 ? `Não há mais ${n} lugares juntos livres.` : 'Todos os 100 lugares já estão ocupados.') : 'Não há mais espaço desse lado do altar.'); return; }
-  const e = { id: uid(), type: g ? 'g' : 'p', kind: form.kind, people, slots };
+  const e = { id: uid(), type: g ? 'g' : 'p', kind: form.kind, people, slots, created: new Date().toISOString() };
   if (!g) e.side = form.side;
   (g ? data.guests : data.padrinhos).push(e);
-  showEntry(e); renderer.shadowMap.needsUpdate = true; save(); refresh();
+  showEntry(e); renderer.shadowMap.needsUpdate = true; save(); refresh(); remote.upsert([e]);
   msg(`${joinNames(people.map(p => p.name))} ${g ? (n > 1 ? 'sentaram' : 'sentou') : (n > 1 ? 'estão' : 'está')} ${g ? 'na ' + placeName(e, 0).toLowerCase() : 'no ' + placeName(e, 0).toLowerCase()}.`);
   focusEntry(e);
   form.p.forEach(p => { p.name = ''; p.look = randomLook(p.sex, {}, p.kid); });
@@ -1144,7 +1210,7 @@ $('list').addEventListener('click', e => {
   else if (rm) {
     const id = rm.dataset.rm;
     data.guests = data.guests.filter(x => x.id !== id); data.padrinhos = data.padrinhos.filter(x => x.id !== id);
-    hideEntry(id); renderer.shadowMap.needsUpdate = true; save(); refresh(); msg('Removido.');
+    hideEntry(id); renderer.shadowMap.needsUpdate = true; save(); refresh(); msg('Removido.'); remote.remove([id]);
   } else if (fo) {
     const en = [...data.guests, ...data.padrinhos].find(x => x.id === fo.dataset.focus);
     if (en) focusEntry(en);
@@ -1154,7 +1220,7 @@ $('clear').addEventListener('click', () => {
   const c = $('clear');
   if (!c.classList.contains('warn')) { c.classList.add('warn'); c.textContent = form.tab === 'g' ? 'Toque de novo para remover todos os convidados' : 'Toque de novo para remover todos os padrinhos'; return; }
   const arr = form.tab === 'g' ? data.guests : data.padrinhos;
-  arr.forEach(x => hideEntry(x.id));
+  arr.forEach(x => hideEntry(x.id)); remote.remove(arr.map(x => x.id));
   if (form.tab === 'g') data.guests = []; else data.padrinhos = [];
   renderer.shadowMap.needsUpdate = true; save(); refresh(); msg('Lista esvaziada.');
 });
@@ -1243,7 +1309,7 @@ function endMove(silent) {
 function doMove(t) {
   const e = findEntry(moveState.id); if (!e) return endMove();
   e.slots = t.slots; if (e.type === 'p') e.side = t.side;
-  hideEntry(e.id); showEntry(e); renderer.shadowMap.needsUpdate = true; save(); refresh();
+  hideEntry(e.id); showEntry(e); renderer.shadowMap.needsUpdate = true; save(); refresh(); remote.upsert([e]);
   endMove(true);
   bar(`${joinNames(e.people.map(p => p.name))} ${e.people.length > 1 ? 'foram' : 'foi'} para ${e.type === 'g' ? 'a ' : 'o '}${placeName(e, 0).toLowerCase()}.`, false);
 }
@@ -1290,6 +1356,7 @@ hot?.snapshot?.(() => ({ view: state.view, time: state.time, data: { guests: dat
 const boot = d => { setTime(d?.time); goTo(d?.view, true); restore(d?.data || loadSaved()); };
 renderForm();
 boot({});
+remote.init();
 if (hot?.ready) hot.ready(d => { if (d && Object.keys(d).length) boot(d); });
 
 let READY = false;
