@@ -225,7 +225,7 @@ controls.enableDamping = true; controls.dampingFactor = .07;
 controls.maxPolarAngle = Math.PI / 2 - .03; controls.minDistance = 1.2; controls.maxDistance = 85;
 
 /* ---------- carregamento dos materiais reais (com progresso) ---------- */
-const got = new Map(), SIZE = { 'assets/arvore.glb': 6.9e6, 'assets/plantas.glb': 2.2e6, 'assets/ceu-tarde.jpg': 1.6e6, 'assets/luz-tarde.hdr': 1.6e6 };
+const got = new Map(), SIZE = { 'assets/arvore-glb.txt': 9.2e6, 'assets/plantas-glb.txt': 2.9e6, 'assets/ceu-tarde.jpg': 1.6e6, 'assets/luz-tarde-hdr.txt': 2.1e6 };
 const TOTAL = Object.values(SIZE).reduce((a, b) => a + b, 0);
 function progress(url) {
   return e => {
@@ -235,9 +235,20 @@ function progress(url) {
     const el = $('loading'); if (el) el.textContent = `Carregando o cenário… ${Math.min(99, Math.round(n / TOTAL * 100))}%`;
   };
 }
-const gltfL = new GLTFLoader(), hdrL = new RGBELoader(), texL = new THREE.TextureLoader();
-const loadGLB = url => new Promise((ok, no) => gltfL.load(url, ok, progress(url), no));
-const loadHDR = url => new Promise((ok, no) => hdrL.load(url, ok, progress(url), no));
+const gltfL = new GLTFLoader(), hdrL = new RGBELoader(), texL = new THREE.TextureLoader(), fileL = new THREE.FileLoader();
+fileL.setResponseType('text');
+/* modelos e mapas de luz vêm em base64 (.txt) para servir em qualquer hospedagem */
+const loadB64 = url => new Promise((ok, no) => fileL.load(url, t => {
+  const s = atob(t.trim()), b = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+  ok(b.buffer);
+}, progress(url), no));
+const loadGLB = url => loadB64(url).then(buf => new Promise((ok, no) => gltfL.parse(buf, '', ok, no)));
+const loadHDR = url => loadB64(url).then(buf => {
+  const d = hdrL.parse(buf), t = new THREE.DataTexture(d.data, d.width, d.height, THREE.RGBAFormat, d.type);
+  t.colorSpace = THREE.LinearSRGBColorSpace; t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; t.flipY = true; t.needsUpdate = true;
+  return t;
+});
 const loadTex = url => new Promise((ok, no) => texL.load(url, ok, progress(url), no));
 const WAIT = [];
 
@@ -617,7 +628,7 @@ const blocked = (x, z, pad = 0) =>
   (Math.abs(x) < .55 + pad && z > -2.7 && z < 10.7) ||           // passadeira
   (Math.abs(x) < 1.8 + pad && z > -4.9 && z < -2.5);             // tablado
 
-WAIT.push(loadGLB('assets/arvore.glb').then(g => {
+WAIT.push(loadGLB('assets/arvore-glb.txt').then(g => {
   g.scene.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; if (/leaves|branches/.test(o.material.name)) foliage(o.material); } });
   const base = g.scene.getObjectByName('arvore') || g.scene;
   const spots = [[-10.5, -9, 2.6], [11.5, -12, 2.3], [-15.5, 9, 2.2], [16, 2, 2.5], [-7, -21, 2.8], [6.5, -24, 2.4], [-22, -6, 2.7], [23, -16, 2.6]];
@@ -626,7 +637,7 @@ WAIT.push(loadGLB('assets/arvore.glb').then(g => {
   }
 }));
 
-WAIT.push(loadGLB('assets/plantas.glb').then(g => {
+WAIT.push(loadGLB('assets/plantas-glb.txt').then(g => {
   const root = g.scene;
   root.traverse(o => { if (o.isMesh) foliage(o.material); });
   /* grama baixa: tufos reais espalhados pelo gramado */
@@ -885,7 +896,7 @@ const SKY = {
   noite: { u: .6282, v: .5283, to: [-.25, -1], sun: .5, sunCol: 0xff9a5a, env: .5, exp: .85, bulb: 9, flame: 12, glow: 8, bs: .65, bt: 1.1 },
 };
 const skyCache = {};
-const skyAssets = k => skyCache[k] ||= Promise.all([loadTex(`assets/ceu-${k}.jpg`), loadHDR(`assets/luz-${k}.hdr`)]).then(([bg, hdr]) => {
+const skyAssets = k => skyCache[k] ||= Promise.all([loadTex(`assets/ceu-${k}.jpg`), loadHDR(`assets/luz-${k}-hdr.txt`)]).then(([bg, hdr]) => {
   bg.mapping = THREE.EquirectangularReflectionMapping; bg.colorSpace = THREE.SRGBColorSpace; bg.anisotropy = aniso;
   hdr.mapping = THREE.EquirectangularReflectionMapping;
   const env = pmrem.fromEquirectangular(hdr).texture; hdr.dispose();

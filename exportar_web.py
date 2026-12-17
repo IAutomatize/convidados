@@ -4,10 +4,10 @@ Uso:
   Blender -b --python exportar_web.py -- --assets PASTA_ASSETS --out assets
 
 Gera em --out:
-  arvore.glb             árvore com folhas reduzidas (leve o bastante para celular)
-  plantas.glb            arbustos, tufos de grama e flores do campo
+  arvore-glb.txt         árvore com folhas reduzidas, em base64 (leve o bastante para celular)
+  plantas-glb.txt        arbustos, tufos de grama e flores do campo, em base64
   ceu-<horario>.jpg      fundo 4096×2048 já com tom de tela
-  luz-<horario>.hdr      mapa de luz 1024×512 para iluminação
+  luz-<horario>-hdr.txt  mapa de luz 1024×512 para iluminação, em base64
   <material>-diff/nor/rough.jpg  texturas 1024 px de gramado, tablado, madeira, juta e linho
 """
 import argparse
@@ -248,3 +248,13 @@ for hdri, name in (('spaichingen_hill', 'tarde'), ('bryanston_park_sunrise', 'no
     im.file_format = 'HDR'
     im.save()
     print('céu', name, flush=True)
+
+# ---------------------------------------------------------------- binários viram texto (base64)
+# A página carrega .txt: funciona no GitHub Pages (que comprime) e em hospedagens que só aceitam tipos comuns.
+import base64
+for f in ('arvore.glb', 'plantas.glb', 'luz-tarde.hdr', 'luz-noite.hdr'):
+    src = os.path.join(OUT, f)
+    with open(src, 'rb') as fh, open(os.path.join(OUT, f.replace('.', '-') + '.txt'), 'w') as out:
+        out.write(base64.b64encode(fh.read()).decode())
+    os.remove(src)
+print('base64 ok', flush=True)
