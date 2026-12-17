@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casamento ao ar livre para 100 convidados</title>
+<meta name="claude:search" content="Galeria de renderizações 3D realistas de uma cerimônia de casamento simples ao ar livre para 100 convidados, montada e vazia. Mostra cadeiras brancas em fileiras, corredor de juta, altar de madeira com arco e voal, flores em potes de vidro, mesas de apoio e cordões de lâmpadas, no fim de tarde e ao anoitecer. Quem visita passa pelas fotos e pode abrir a versão 3D interativa. Parece um book de projeto de evento ou uma maquete eletrônica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#172019;--deep:#101711;--ink:#f4efe6;--mute:#bfc3b4;--line:rgba(255,255,255,.13);--acc:#f0b3ad}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{padding:20px 0 14px}
+.bar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px}
+h1{margin:0;font:400 36px/1.05 "Instrument Serif",Georgia,serif}
+header p{margin:8px 0 0;color:var(--mute);max-width:60ch}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#172019;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.stage{position:relative;margin:0 -16px;overflow:hidden;background:var(--deep);aspect-ratio:16/9}
+.stage img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.stage img.fade{opacity:.4}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:rgba(16,23,17,.6);color:#fff;font-size:24px;line-height:1;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.prev{left:8px}.next{right:8px}
+.cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding:16px 0 4px}
+.cap h2{margin:0;font:400 28px/1.1 "Instrument Serif",Georgia,serif}
+.cap p{margin:0;color:var(--mute);flex:1 1 360px}
+.cap span{color:var(--mute);font-size:14px}
+.thumbs{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 0 18px}
+.thumbs button{flex:none;scroll-snap-align:start;width:136px;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:none;cursor:pointer;color:var(--ink);text-align:left}
+.thumbs button[aria-current=true]{border-color:var(--acc)}
+.thumbs img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.thumbs small{display:block;padding:6px 8px;font-size:13px;color:var(--mute)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:22px 0 0;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.facts div{background:var(--bg);padding:16px}
+.facts b{display:block;font:400 34px/1 "Instrument Serif",Georgia,serif;color:var(--acc)}
+.facts span{display:block;margin-top:6px;color:var(--mute);font-size:14px}
+footer{padding:22px 0 40px;color:var(--mute);font-size:14px}
+footer a{color:var(--ink)}
+@media(min-width:700px){
+  .wrap{padding:0 20px}
+  header{padding:28px 0 18px}
+  h1{font-size:52px}
+  .stage{margin:0;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .nav{width:48px;height:48px;font-size:28px}.prev{left:14px}.next{right:14px}
+  .cap h2{font-size:30px}
+  .thumbs button{width:168px}
+  .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .facts b{font-size:40px}
+}
+@media(min-width:1100px){.facts{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.stage img{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div>
+      <h1>Casamento ao ar livre</h1>
+      <p>Montagem simples e econômica para 100 convidados, com o espaço vazio e pronto para a cerimônia.</p>
+    </div>
+    <a class="btn" href="index.html">Abrir em 3D</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <figure class="stage">
+    <img id="big" src="fotos/geral-tarde.jpg" alt="Visão geral do espaço da cerimônia no fim de tarde" width="1920" height="1080">
+    <button class="nav prev" id="prev" aria-label="Foto anterior">‹</button>
+    <button class="nav next" id="next" aria-label="Próxima foto">›</button>
+  </figure>
+  <div class="cap" aria-live="polite">
+    <h2 id="t">Visão geral, fim de tarde</h2>
+    <p id="d">As 100 cadeiras em 10 fileiras, o corredor de juta e o altar ao fundo, com as mesas de apoio na entrada.</p>
+    <span id="n">1 de 7</span>
+  </div>
+  <div class="thumbs" id="thumbs"></div>
+
+  <section class="facts" aria-label="O que tem no espaço">
+    <div><b>100</b><span>cadeiras brancas, 10 fileiras de 10</span></div>
+    <div><b>1,7 m</b><span>de corredor com passadeira de juta</span></div>
+    <div><b>15</b><span>potes de vidro com flores do campo</span></div>
+    <div><b>3</b><span>mesas de apoio: recepção, bebidas e altar</span></div>
+    <div><b>6</b><span>postes com cordões de lâmpadas</span></div>
+    <div><b>11 × 17 m</b><span>de área ocupada no gramado</span></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  Fotos da montagem vazia, renderizadas no Blender (Cycles), com céus, árvores, plantas e texturas do <a href="https://polyhaven.com">Poly Haven</a> (licença CC0).
+</footer>
+
+<script>
+{
+  const FOTOS = [
+    ['geral-tarde', 'Visão geral, fim de tarde', 'As 100 cadeiras em 10 fileiras, o corredor de juta e o altar ao fundo, com as mesas de apoio na entrada.'],
+    ['entrada-tarde', 'Entrada', 'O que o convidado vê ao chegar: placa de boas-vindas, corredor central e o arco com voal.'],
+    ['altar-tarde', 'Do altar', 'A vista de quem casa: tablado de madeira, arco simples, mesinha com lanterna e os lugares dos convidados.'],
+    ['detalhe-tarde', 'Detalhe das flores', 'Potes de vidro com margaridas, mosquitinho e eucalipto sobre tocos de madeira, ao longo do corredor.'],
+    ['aerea-tarde', 'Vista aérea', 'A organização completa: 10 fileiras de 10, corredor central, altar, 6 postes de luz e as mesas de apoio.'],
+    ['geral-noite', 'Visão geral, anoitecer', 'Os cordões de lâmpadas acesos sobre a área das cadeiras.'],
+    ['entrada-noite', 'Entrada, anoitecer', 'O corredor iluminado pelas lâmpadas quentes e pelas lanternas.'],
+  ];
+  const $ = id => document.getElementById(id);
+  const big = $('big'), th = $('thumbs');
+  th.innerHTML = FOTOS.map(([f, t], i) => `<button data-i="${i}" aria-label="${t}"><img src="fotos/${f}-mini.jpg" alt="" loading="lazy" width="480" height="270"><small>${t}</small></button>`).join('');
+  let cur = 0;
+  function show(i, scroll) {
+    cur = (i + FOTOS.length) % FOTOS.length;
+    const [f, t, d] = FOTOS[cur];
+    big.classList.add('fade');
+    const img = new Image();
+    img.onload = () => { big.src = img.src; big.alt = t; big.classList.remove('fade'); };
+    img.src = `fotos/${f}.jpg`;
+    $('t').textContent = t; $('d').textContent = d; $('n').textContent = `${cur + 1} de ${FOTOS.length}`;
+    th.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-current', k === cur));
+    if (scroll) th.children[cur].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+    new Image().src = `fotos/${FOTOS[(cur + 1) % FOTOS.length][0]}.jpg`;
+  }
+  th.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i); });
+  $('prev').addEventListener('click', () => show(cur - 1, true));
+  $('next').addEventListener('click', () => show(cur + 1, true));
+  addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(cur - 1, true); if (e.key === 'ArrowRight') show(cur + 1, true); });
+  const hot = window.claude?.hot;
+  hot?.snapshot?.(() => ({ cur }));
+  const start = d => show(Number.isInteger(d?.cur) ? d.cur : 0);
+  if (hot?.ready) hot.ready(start); else start(hot?.data ?? {});
+}
+</script>
+</body>
+</html>

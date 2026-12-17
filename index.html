@@ -2,34 +2,106 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Casamento ao ar livre para 100 convidados</title>
-<meta name="claude:search" content="Visualização 3D interativa de uma cerimônia de casamento simples ao ar livre, montada e vazia, para 100 convidados. Mostra cadeiras brancas em fileiras com corredor central, altar baixo com arco de madeira e voal, flores do campo em potes de vidro, mesas de apoio, cordões de lâmpadas em postes e árvores sobre gramado. Quem visita gira a câmera, escolhe vistas prontas e alterna entre a luz da tarde e o anoitecer. Parece uma maquete 3D ou planta de montagem de evento.">
+<meta name="claude:search" content="Cena 3D interativa de uma cerimônia de casamento simples ao ar livre para 100 convidados, com lista de convidados e padrinhos. Ao digitar um nome, a pessoa aparece sentada numa cadeira (individual ou casal lado a lado), com escolha de mulher ou homem, pele, cabelo e roupa; padrinhos ficam de pé ao lado do altar e o padre fica sob o arco. Tem gramado, árvores, corredor de juta, flores em potes de vidro, mesas de apoio e cordões de lâmpadas, com vistas prontas e luz de tarde ou anoitecer. Parece uma maquete 3D ou planejador de lugares de casamento.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--panel:light-dark(rgba(255,255,255,.9),rgba(24,22,28,.84));--ink:light-dark(#1d1b1e,#f4f0ea);--mute:light-dark(#5b5660,#c2bbc4);--line:light-dark(rgba(0,0,0,.1),rgba(255,255,255,.14));--acc:light-dark(#9e3346,#f2a6b2);--accbg:#9e3346}
+:root{color-scheme:light dark;--panel:light-dark(rgba(255,255,255,.92),rgba(24,22,28,.88));--solid:light-dark(#fff,#1d1b20);--ink:light-dark(#1d1b1e,#f4f0ea);--mute:light-dark(#5b5660,#c2bbc4);--line:light-dark(rgba(0,0,0,.11),rgba(255,255,255,.14));--field:light-dark(#f2f0ed,#2a2730);--acc:light-dark(#9e3346,#f2a6b2);--accbg:#9e3346}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;background:#9fb1bb}
-body{color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+body{color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
-#loading{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:24px;text-align:center;color:#fff;background:linear-gradient(#8ea6b5,#cdb796);font:italic 30px/1.2 "Instrument Serif",Georgia,serif}
-#info{position:fixed;top:16px;left:16px;width:min(340px,calc(100% - 32px));padding:18px 20px;border-radius:16px;background:var(--panel);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 12px 40px rgba(0,0,0,.18)}
-h1{margin:0 0 6px;font:400 36px/1.05 "Instrument Serif",Georgia,serif}
-#info p{margin:0;color:var(--mute);font-size:14px}
-details{margin-top:12px;padding-top:8px;border-top:1px solid var(--line)}
-summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0}
-ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px;font-size:14px}
-li b{font-weight:600;color:var(--acc)}
-#info p.hint{margin-top:10px;font-size:13px}
-#ctl{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:max-content;max-width:calc(100% - 20px)}
-.grp{display:flex;padding:4px;border-radius:999px;background:var(--panel);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.2)}
-.grp button{appearance:none;border:0;background:none;color:var(--ink);font:500 14px Inter,system-ui,sans-serif;min-height:44px;padding:0 15px;border-radius:999px;cursor:pointer;white-space:nowrap}
+#loading{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:24px;text-align:center;color:#fff;background:linear-gradient(#8ea6b5,#cdb796);font:italic 30px/1.2 "Instrument Serif",Georgia,serif}
+.glass{background:var(--panel);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 32px rgba(0,0,0,.18)}
+
+/* cabeçalho */
+#info{position:fixed;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;padding:12px 16px;border-radius:16px;z-index:5}
+h1{margin:0;font:400 26px/1.05 "Instrument Serif",Georgia,serif}
+#info p{margin:4px 0 0;color:var(--mute);font-size:13px}
+#info details{margin-top:8px;padding-top:6px;border-top:1px solid var(--line)}
+#info summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0}
+#info ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:4px;font-size:14px}
+#info li b{font-weight:600;color:var(--acc)}
+#info a{color:var(--acc);font-weight:600}
+
+/* barra de vistas */
+#ctl{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:8px;padding:8px 10px max(10px,env(safe-area-inset-bottom));overflow-x:auto;scrollbar-width:none}
+#ctl::-webkit-scrollbar{display:none}
+.grp{flex:none;display:flex;padding:4px;border-radius:999px}
+.grp button{border:0;background:none;min-height:44px;padding:0 13px;border-radius:999px;font-weight:500;font-size:14px;white-space:nowrap}
 .grp button[aria-pressed=true]{background:var(--accbg);color:#fff}
-.grp button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-@media(max-width:640px){#info{top:10px;left:10px;width:calc(100% - 20px);padding:12px 16px}h1{font-size:28px}.grp button{padding:0 11px;font-size:13px}#ctl{bottom:max(10px,env(safe-area-inset-bottom))}}
+
+/* botões flutuantes */
+#fabs{position:fixed;right:10px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:6;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.fab{display:flex;align-items:center;gap:9px;min-height:52px;padding:0 18px 0 14px;border:0;border-radius:999px;font-weight:600;font-size:15px;color:var(--ink)}
+.fab.main{background:var(--accbg);color:#fff;box-shadow:0 10px 26px rgba(158,51,70,.45)}
+.fab svg{width:22px;height:22px;flex:none}
+.fab small{font-weight:500;font-size:13px;opacity:.85}
+
+/* painel */
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;flex-direction:column;max-height:64dvh;border-radius:20px 20px 0 0;background:var(--solid);box-shadow:0 -12px 40px rgba(0,0,0,.25)}
+#sheet[hidden]{display:none}
+.grab{width:40px;height:5px;margin:8px auto 0;border-radius:3px;background:var(--line)}
+.sh-head{display:flex;align-items:center;gap:8px;padding:8px 12px 10px;border-bottom:1px solid var(--line)}
+.tabs{flex:1;display:flex;gap:4px;padding:3px;border-radius:12px;background:var(--field)}
+.tabs button{flex:1;min-height:42px;border:0;border-radius:9px;background:none;font-weight:600}
+.tabs button[aria-selected=true]{background:var(--solid);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--field);font-size:22px;line-height:1}
+.sh-body{overflow-y:auto;padding:14px 14px max(20px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+.seg{display:flex;gap:4px;padding:3px;margin:0 0 12px;border-radius:12px;background:var(--field)}
+.seg button{flex:1;min-height:42px;border:0;border-radius:9px;background:none;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--accbg);color:#fff}
+.seg.sm{margin:10px 0 0}
+.seg.sm button{min-height:38px}
+fieldset{margin:0 0 12px;padding:12px;border:1px solid var(--line);border-radius:14px}
+legend{padding:0 6px;font-weight:600;font-size:14px}
+.f{display:block;margin:0 0 5px;font-size:13px;color:var(--mute)}
+input[type=text]{width:100%;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);font-size:16px}
+.look{margin-top:10px}
+.look summary{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer;font-weight:500;font-size:14px}
+.lbl{margin:12px 0 6px;font-size:13px;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.sw{width:36px;height:36px;padding:0;border:3px solid var(--solid);border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--acc)}
+.chip{min-height:38px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:none;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--solid)}
+.rand{margin-top:12px}
+.dots{display:inline-flex}
+.dots i{width:16px;height:16px;margin-right:-5px;border:2px solid var(--solid);border-radius:50%}
+.primary{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--accbg);color:#fff;font-weight:600;font-size:16px}
+.msg{min-height:20px;margin:10px 2px 0;font-size:14px;color:var(--acc)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 4px;font-size:14px}
+.meta b{font-weight:600}
+.meta label{display:flex;align-items:center;gap:6px;min-height:40px;color:var(--mute)}
+.meta input{width:20px;height:20px;accent-color:var(--accbg)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line)}
+.who{flex:1;display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 0;border:0;background:none;text-align:left}
+.who b{display:block;font-weight:600}
+.who span{display:block;font-size:13px;color:var(--mute)}
+.rm{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--field);font-size:18px}
+.empty{padding:14px 2px;color:var(--mute);font-size:14px}
+.clear{margin:12px 0 0;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--mute);font-size:14px}
+.clear.warn{border-color:var(--accbg);color:var(--acc)}
+body.open #fabs{display:none}
+
+@media(max-width:799px){body.open #info{display:none}}
+@media(min-width:800px){
+  #info{right:auto;top:16px;left:16px;width:340px;padding:18px 20px}
+  h1{font-size:36px}
+  #info p{font-size:14px}
+  #ctl{left:50%;right:auto;bottom:16px;transform:translateX(-50%);padding:0;overflow:visible}
+  #fabs{right:16px;bottom:24px}
+  #sheet{left:auto;top:16px;right:16px;bottom:16px;width:400px;max-height:none;border-radius:18px}
+  .grab{display:none}
+}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
@@ -37,10 +109,10 @@ li b{font-weight:600;color:var(--acc)}
 <div id="loading">Montando o espaço…</div>
 <canvas id="c" aria-label="Cena 3D do espaço da cerimônia" tabindex="0"></canvas>
 
-<header id="info">
+<header id="info" class="glass">
   <h1>Casamento ao ar livre</h1>
-  <p>Montagem simples e econômica para 100 convidados, com o espaço vazio e pronto para a cerimônia.</p>
-  <details id="more" open>
+  <p>Cerimônia simples para 100 convidados. Coloque seus convidados e padrinhos nos lugares.</p>
+  <details id="more">
     <summary>O que tem no espaço</summary>
     <ul>
       <li><b>100</b> cadeiras brancas, 10 fileiras de 10</li>
@@ -51,22 +123,52 @@ li b{font-weight:600;color:var(--acc)}
       <li><b>6</b> postes com cordões de lâmpadas</li>
       <li><b>11 × 17 m</b> de área ocupada no gramado</li>
     </ul>
+    <p>Arraste para girar, role ou use pinça para aproximar.</p>
   </details>
-  <p class="hint">Arraste para girar, role ou use pinça para aproximar.</p>
+  <p><a href="fotos.html">Ver as fotos realistas</a></p>
 </header>
 
 <nav id="ctl" aria-label="Câmera e horário">
-  <div class="grp" id="views" role="group" aria-label="Vistas">
+  <div class="grp glass" id="views" role="group" aria-label="Vistas">
     <button data-k="geral" aria-pressed="true">Visão geral</button>
     <button data-k="entrada" aria-pressed="false">Entrada</button>
     <button data-k="altar" aria-pressed="false">Do altar</button>
     <button data-k="aerea" aria-pressed="false">Aérea</button>
   </div>
-  <div class="grp" id="time" role="group" aria-label="Horário">
+  <div class="grp glass" id="time" role="group" aria-label="Horário">
     <button data-k="tarde" aria-pressed="true">Tarde</button>
     <button data-k="noite" aria-pressed="false">Anoitecer</button>
   </div>
 </nav>
+
+<div id="fabs">
+  <button class="fab main" id="fabG" data-tab="g" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="7" r="3.2"/><path d="M2.5 19.5c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6z"/><circle cx="17" cy="8" r="2.6"/><path d="M16.2 12.6c3 .1 5.3 2.2 5.3 5.4v1.5h-4.4c0-2.7-.9-5.1-2.6-6.6.5-.2 1.1-.3 1.7-.3z"/></svg>
+    Convidados <small id="cntG">0/100</small>
+  </button>
+  <button class="fab glass" id="fabP" data-tab="p" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10.5 4.5h3l1.2 2.2-2.7 2.3-2.7-2.3z" fill="currentColor"/></svg>
+    Padrinhos <small id="cntP">0</small>
+  </button>
+</div>
+
+<section id="sheet" role="dialog" aria-label="Convidados e padrinhos" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <div class="sh-head">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="g" aria-selected="true">Convidados</button>
+      <button role="tab" data-tab="p" aria-selected="false">Padrinhos</button>
+    </div>
+    <button class="x" id="close" aria-label="Fechar">×</button>
+  </div>
+  <div class="sh-body">
+    <form id="form" novalidate></form>
+    <p class="msg" id="msg" role="status"></p>
+    <div class="meta"><b id="count"></b><label><input type="checkbox" id="names" checked> Mostrar nomes</label></div>
+    <ul class="list" id="list"></ul>
+    <button type="button" class="clear" id="clear">Remover todos</button>
+  </div>
+</section>
 
 <script>
 setTimeout(() => { if (!window.__ok) { const l = document.getElementById('loading'); if (l) l.textContent = 'Não foi possível carregar a cena 3D. Recarregue a página.'; } }, 25000);
@@ -84,7 +186,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small = Math.min(innerWidth, innerHeight) < 700;
-if (innerWidth < 640) $('more').open = false;
+if (innerWidth >= 800) $('more').open = true;
 
 /* ---------- aleatório e ruído (determinísticos) ---------- */
 let seed = 20261217;
@@ -100,7 +202,7 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 /* ---------- renderizador, cena, câmera ---------- */
 const renderer = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true, powerPreference: 'high-performance' });
-const PR = Math.min(devicePixelRatio, 1.75);
+const PR = Math.min(devicePixelRatio, small ? 1.5 : 2);
 renderer.setPixelRatio(PR);
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
@@ -114,7 +216,7 @@ scene.fog = new THREE.Fog(0xc6d2d4, 50, 230);
 const camera = new THREE.PerspectiveCamera(innerWidth < innerHeight ? 58 : 42, innerWidth / innerHeight, .1, 1000);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = .07;
-controls.maxPolarAngle = Math.PI / 2 - .04; controls.minDistance = 1.5; controls.maxDistance = 85;
+controls.maxPolarAngle = Math.PI / 2 - .04; controls.minDistance = 1.2; controls.maxDistance = 85;
 
 /* ---------- texturas desenhadas em canvas ---------- */
 function tex(w, h, draw, rep, clamp) {
@@ -258,6 +360,7 @@ const M = {
   twine: std({ color: 0xb59a6e, roughness: 1 }),
   sign: std({ map: signTex, roughness: .9 }),
   note: std({ map: noteTex, roughness: .9 }),
+  person: std({ vertexColors: true, roughness: .68 }),
 };
 
 /* ---------- utilitários de geometria ---------- */
@@ -302,7 +405,7 @@ const grassTime = { value: 0 };
     s.vertexShader = 'uniform float uTime;\n' + s.vertexShader.replace('#include <begin_vertex>',
       '#include <begin_vertex>\nvec4 ip = instanceMatrix[3];\ntransformed.x += sin(uTime * 1.7 + ip.x * .6 + ip.z * .45) * .18 * position.y * position.y;');
   };
-  const N = small ? 45000 : 95000, im = new THREE.InstancedMesh(g, m, N), o = new THREE.Object3D(), c = new THREE.Color();
+  const N = small ? 40000 : 95000, im = new THREE.InstancedMesh(g, m, N), o = new THREE.Object3D(), c = new THREE.Color();
   let n = 0;
   while (n < N) {
     const a = rand() * 6.283, r = 30 * Math.sqrt(rand()), x = Math.cos(a) * r, z = 3.5 + Math.sin(a) * r;
@@ -316,6 +419,7 @@ const grassTime = { value: 0 };
 }
 
 /* ---------- 100 cadeiras: 10 fileiras × (5 + 5) ---------- */
+const SEATS = [];
 {
   const p = [box(.42, .035, .4, 0, .45, 0)];
   for (const s of [-1, 1]) p.push(box(.032, .45, .032, s * .19, .225, -.18), box(.032, .92, .032, s * .19, .46, .18), box(.02, .02, .36, s * .19, .14, 0));
@@ -326,6 +430,7 @@ const grassTime = { value: 0 };
   for (let r = 0; r < 10; r++) for (const s of [-1, 1]) for (let k = 0; k < 5; k++) {
     o.position.set(s * (1.08 + k * .56) + R(-.012, .012), 0, r * .95 + R(-.018, .018));
     o.rotation.set(0, R(-.03, .03), 0); o.updateMatrix(); chairs.setMatrixAt(i++, o.matrix);
+    SEATS.push({ r, s, k, x: o.position.x, z: o.position.z, ry: o.rotation.y });
   }
   chairs.castShadow = chairs.receiveShadow = true; scene.add(chairs);
 }
@@ -449,9 +554,9 @@ function lantern(x, y, z, s = 1) {
   add(box(.18, .03, .18, 5.05, y + .015, 12.1), M.paper);
   jar(4.75, y, 12.2, 1.05);
 }
-/* mesinha redonda ao lado do altar */
+/* mesinha redonda atrás dos padrinhos, ao lado do altar */
 {
-  const x = 2.75, z = -4.0;
+  const x = 3.35, z = -4.85;
   add(cyl(.42, .47, .745, x, .3725, z, 32), M.linen);
   lantern(x - .1, .745, z - .05, 1.1);
   jar(x + .17, .745, z + .1, .95);
@@ -530,7 +635,7 @@ const glow = [];
   tree(-9.5, -6.8, 1.6); tree(10.8, -9.5, 1.35); tree(-13.5, 8.5, 1.25); tree(-11, 21, 1.15);
   for (let i = 0; i < 16; i++) { const x = R(-28, 28), z = R(-32, -13); if (free(x, z)) tree(x, z, R(1, 1.5)); }
   for (let i = 0; i < 40; i++) { const a = rand() * 6.283, r = R(22, 60), x = Math.cos(a) * r, z = 3.5 + Math.sin(a) * r; if (free(x, z, 9)) tree(x, z, R(.9, 1.5)); }
-  for (let i = 0; i < 46; i++) { const a = rand() * 6.283, r = R(70, 125), x = Math.cos(a) * r, z = 3.5 + Math.sin(a) * r; tree(x, z, R(1.5, 2.3), false, 150); }
+  for (let i = 0; i < 46; i++) { const a = rand() * 6.283, r = R(70, 125), x = Math.cos(a) * r, z = 3.5 + Math.sin(a) * r; tree(x, z, R(1.5, 2.3), false, small ? 90 : 150); }
   for (let i = 0; i < 24; i++) { const a = rand() * 6.283, r = R(12, 24), x = Math.cos(a) * r, z = 3.5 + Math.sin(a) * r; if (free(x, z, 6)) tree(x, z, R(.7, 1.1), true); }
   for (const x of [-4.2, -2.6, 2.8, 4.4]) tree(x, -7.4 + R(-.4, .4), R(.75, .95), true);
   add(mergeGeometries(trunks), M.bark);
@@ -545,6 +650,205 @@ for (const [arr, geo, m] of [[heads, new THREE.IcosahedronGeometry(1, 1), M.flow
   const im = new THREE.InstancedMesh(geo, m, arr.length);
   arr.forEach(([mm, c], i) => { im.setMatrixAt(i, mm); im.setColorAt(i, c); });
   im.castShadow = im.receiveShadow = true; scene.add(im);
+}
+
+/* =====================================================================
+   PESSOAS: convidados sentados, padrinhos de pé e o padre
+   ===================================================================== */
+const SKINS = [['#f3d0b5', 'Clara'], ['#e2b18c', 'Média clara'], ['#c48b63', 'Morena'], ['#8f5a3a', 'Morena escura'], ['#5c3923', 'Negra']];
+const HAIRC = [['#1d1714', 'Preto'], ['#4a2e1e', 'Castanho'], ['#8b5a33', 'Castanho claro'], ['#cfa569', 'Loiro'], ['#93391c', 'Ruivo'], ['#bdb8b0', 'Grisalho']];
+const HAIR = {
+  h: [['curto', 'Curto'], ['raspado', 'Raspado'], ['cacheado', 'Cacheado'], ['careca', 'Careca']],
+  m: [['longo', 'Longo'], ['coque', 'Coque'], ['chanel', 'Chanel'], ['cacheado', 'Cacheado']],
+};
+const OUTFIT = {
+  h: [['#1f2a44', 'Azul-marinho'], ['#26272b', 'Preto'], ['#666b73', 'Cinza'], ['#9c8762', 'Bege'], ['#3e4a3a', 'Verde-oliva'], ['#5e2530', 'Vinho']],
+  m: [['#e8a7ab', 'Rosa'], ['#8fb1d6', 'Azul'], ['#a5b89c', 'Verde-sálvia'], ['#b9a3d6', 'Lilás'], ['#c8735a', 'Terracota'], ['#e3c26a', 'Amarelo'], ['#2f3e5c', 'Azul-noite'], ['#7d2235', 'Marsala']],
+};
+const DRESS_LEN = [['curto', 'Vestido curto'], ['longo', 'Vestido longo']];
+const TIES = ['#7a1f2b', '#2a3d66', '#c9a24b', '#4c5a3e', '#d9d4cc'];
+const any = a => a[Math.floor(Math.random() * a.length)];
+function randomLook(sex, keep = {}) {
+  return {
+    skin: keep.skin || any(SKINS)[0],
+    hair: any(HAIR[sex])[0],
+    hairColor: keep.hairColor || (Math.random() < .12 ? HAIRC[5][0] : any(HAIRC.slice(0, 5))[0]),
+    outfit: any(OUTFIT[sex])[0],
+    vestido: Math.random() < .5 ? 'curto' : 'longo',
+    tie: any(TIES),
+  };
+}
+
+const pv = (x, y, z) => new THREE.Vector3(x, y, z);
+const YAXIS = pv(0, 1, 0);
+function Body() {
+  const parts = [];
+  const push = (g, col) => {
+    g.deleteAttribute('uv');
+    const c = new THREE.Color(col), n = g.attributes.position.count, a = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) { a[i * 3] = c.r; a[i * 3 + 1] = c.g; a[i * 3 + 2] = c.b; }
+    g.setAttribute('color', new THREE.BufferAttribute(a, 3)); parts.push(g);
+  };
+  const mtx = (p, r, s) => new THREE.Matrix4().compose(p, new THREE.Quaternion().setFromEuler(new THREE.Euler(...(r || [0, 0, 0]))), s ? pv(...s) : pv(1, 1, 1));
+  return {
+    ball(p, s, col, seg = 12) { const g = new THREE.SphereGeometry(1, seg, Math.max(6, seg * .75 | 0)); g.applyMatrix4(mtx(p, null, s)); push(g, col); },
+    limb(a, b, r, col) { const d = b.clone().sub(a), l = d.length(); const g = new THREE.CapsuleGeometry(r, l, 4, 10); g.applyMatrix4(new THREE.Matrix4().compose(a.clone().add(b).multiplyScalar(.5), new THREE.Quaternion().setFromUnitVectors(YAXIS, d.normalize()), pv(1, 1, 1))); push(g, col); },
+    caps(p, len, r, s, rot, col) { const g = new THREE.CapsuleGeometry(r, len, 4, 14); g.applyMatrix4(mtx(p, rot, s)); push(g, col); },
+    cyl(p, rt, rb, h, s, rot, col, seg = 18) { const g = new THREE.CylinderGeometry(rt, rb, h, seg); g.applyMatrix4(mtx(p, rot, s)); push(g, col); },
+    box(p, w, h, d, rot, col) { const g = new THREE.BoxGeometry(w, h, d); g.applyMatrix4(mtx(p, rot)); push(g, col); },
+    shell(p, phi0, phiL, th0, thL, s, rot, col) { const g = new THREE.SphereGeometry(1, 20, 12, phi0, phiL, th0, thL); g.applyMatrix4(mtx(p, rot, s)); push(g, col); },
+    geo() { return mergeGeometries(parts); },
+  };
+}
+const PI = Math.PI;
+function head(b, c, L, sex) {
+  const at = (x, y, z) => pv(c.x + x, c.y + y, c.z + z);
+  b.ball(c, [.09, .11, .098], L.skin, 18);
+  for (const s of [-1, 1]) b.ball(at(s * .089, -.008, .008), [.016, .028, .012], L.skin, 8);
+  b.ball(at(0, -.016, -.096), [.013, .02, .016], L.skin, 8);
+  for (const s of [-1, 1]) b.ball(at(s * .032, .012, -.086), [.011, .01, .006], '#2a211c', 8);
+  const H = L.hairColor;
+  const cap = (th, s = [.097, .118, .105], tilt = -.42) => b.shell(c, 0, 2 * PI, 0, th, s, [tilt, 0, 0], H);
+  const back = th => b.shell(at(0, 0, .004), -.15 * PI, 1.3 * PI, .1, th, [.099, .121, .107], null, H);
+  const curls = (n, yMin, yMax, rad) => { for (let i = 0; i < n; i++) { const a = Math.random() * 2 * PI, y = yMin + Math.random() * (yMax - yMin); if (Math.sin(a) < -.35 && y < .06) continue; b.ball(at(Math.cos(a) * rad, y, Math.sin(a) * rad * 1.05 + .01), [.03, .028, .03], H, 8); } };
+  switch (L.hair) {
+    case 'curto': cap(.52 * PI); break;
+    case 'raspado': cap(.56 * PI, [.093, .114, .101]); break;
+    case 'careca': b.shell(at(0, 0, .004), -.1 * PI, 1.2 * PI, .42 * PI, .2 * PI, [.094, .114, .102], null, H); break;
+    case 'longo': cap(.5 * PI, [.098, .119, .106], -.3); back(.72 * PI); b.caps(at(0, -.17, .06), .2, .06, [1.55, 1, .6], [.12, 0, 0], H); break;
+    case 'coque': cap(.55 * PI, [.096, .116, .104], -.3); b.ball(at(0, .05, .1), [.05, .048, .05], H, 12); break;
+    case 'chanel': cap(.5 * PI, [.098, .119, .106], -.3); back(.66 * PI); break;
+    case 'cacheado':
+      cap(.5 * PI, [.1, .121, .108], -.35);
+      if (sex === 'm') { back(.7 * PI); curls(34, -.1, .1, .1); } else curls(16, .02, .1, .085);
+      break;
+  }
+}
+function seatedGeo(P) {
+  const L = P.look, f = P.sex === 'm', b = Body(), out = L.outfit, skin = L.skin;
+  b.ball(pv(0, .555, .05), [.175, .085, .15], out);
+  for (const s of [-1, 1]) {
+    const hip = pv(s * .092, .555, .03), knee = pv(s * .1, .545, -.35), ank = pv(s * .1, .1, -.39);
+    b.limb(hip, knee, f ? .074 : .072, out);
+    if (f) {
+      if (L.vestido !== 'longo') b.limb(knee, ank, .043, skin);
+      b.ball(pv(s * .1, .04, -.44), [.04, .035, .1], '#3a2a22', 10);
+    } else {
+      b.limb(knee, ank, .056, out);
+      b.ball(pv(s * .1, .045, -.45), [.052, .042, .12], '#17120f', 10);
+    }
+  }
+  if (f) {
+    b.ball(pv(0, .585, -.16), [.17, .045, .21], out);
+    b.ball(pv(0, .5, -.365), [.19, .09, .055], out);
+    if (L.vestido === 'longo') b.cyl(pv(0, .28, -.38), .19, .21, .42, [1, 1, .42], null, out);
+  }
+  b.caps(pv(0, .76, .075), f ? .17 : .16, f ? .122 : .138, f ? [1.2, 1, .85] : [1.3, 1, .85], [.08, 0, 0], out);
+  if (f) for (const s of [-1, 1]) b.ball(pv(s * .052, .83, -.02), [.056, .048, .045], out, 10);
+  else {
+    b.box(pv(0, .86, -.047), .075, .17, .01, [.08, 0, 0], '#f4f2ee');
+    b.box(pv(0, .85, -.054), .028, .15, .012, [.08, 0, 0], L.tie);
+  }
+  b.cyl(pv(0, .975, .08), .04, .044, .1, null, null, skin, 12);
+  head(b, pv(0, 1.095, .075), L, P.sex);
+  const sh = f ? .17 : .185, arm = f ? skin : out;
+  for (const s of [-1, 1]) {
+    b.ball(pv(s * sh, .905, .08), f ? [.055, .05, .055] : [.072, .062, .072], arm, 10);
+    const S = pv(s * (sh + .01), .895, .08), E = pv(s * (sh + .035), .68, .03), W = pv(s * .15, .645, -.2);
+    b.limb(S, E, f ? .037 : .05, arm); b.limb(E, W, f ? .032 : .045, arm);
+    b.ball(pv(s * .14, .64, -.235), [.032, .024, .05], skin, 8);
+  }
+  return b.geo();
+}
+function standingGeo(P) {
+  const L = P.look, f = P.sex === 'm', b = Body(), out = L.outfit, skin = L.skin;
+  if (f) {
+    b.cyl(pv(0, .5, 0), .15, .3, .96, [1, 1, .82], null, out, 24);
+    b.ball(pv(0, .98, 0), [.15, .08, .12], out);
+  } else {
+    b.ball(pv(0, .95, 0), [.17, .095, .12], out);
+    for (const s of [-1, 1]) {
+      const hip = pv(s * .092, .93, 0), knee = pv(s * .097, .5, -.01), ank = pv(s * .1, .09, 0);
+      b.limb(hip, knee, .072, out); b.limb(knee, ank, .058, out);
+      b.ball(pv(s * .1, .045, -.06), [.052, .042, .125], '#17120f', 10);
+    }
+  }
+  b.caps(pv(0, 1.2, 0), .16, f ? .122 : .138, f ? [1.2, 1, .82] : [1.3, 1, .82], null, out);
+  if (f) for (const s of [-1, 1]) b.ball(pv(s * .052, 1.27, -.075), [.056, .048, .045], out, 10);
+  else {
+    b.box(pv(0, 1.3, -.117), .075, .17, .01, null, '#f4f2ee');
+    b.box(pv(0, 1.29, -.124), .028, .15, .012, null, L.tie);
+  }
+  b.cyl(pv(0, 1.415, 0), .04, .044, .1, null, null, skin, 12);
+  head(b, pv(0, 1.535, 0), L, P.sex);
+  const sh = f ? .17 : .185, arm = f ? skin : out;
+  for (const s of [-1, 1]) {
+    b.ball(pv(s * sh, 1.345, 0), f ? [.055, .05, .055] : [.072, .062, .072], arm, 10);
+    const S = pv(s * (sh + .01), 1.335, 0), E = pv(s * (sh + .03), 1.08, .02), W = pv(s * .07, .94, -.14);
+    b.limb(S, E, f ? .037 : .05, arm); b.limb(E, W, f ? .032 : .045, arm);
+    b.ball(pv(s * .05, .925, -.16), [.032, .026, .05], skin, 8);
+  }
+  return b.geo();
+}
+function priestGeo() {
+  const b = Body(), W = '#f3f1ea', G = '#d4b05a', skin = '#d8a57c';
+  b.cyl(pv(0, .71, 0), .2, .31, 1.38, [1, 1, .8], null, W, 28);
+  b.ball(pv(0, 1.36, 0), [.23, .11, .16], W, 16);
+  for (const s of [-1, 1]) b.box(pv(s * .065, .95, -.195), .07, .92, .012, [.065, 0, 0], G);
+  b.cyl(pv(0, 1.45, 0), .042, .046, .1, null, null, skin, 12);
+  head(b, pv(0, 1.57, 0), { skin, hair: 'careca', hairColor: '#c2bdb5' }, 'h');
+  for (const s of [-1, 1]) {
+    const S = pv(s * .2, 1.36, 0), E = pv(s * .21, 1.12, -.04), Wr = pv(s * .08, 1.1, -.2);
+    b.limb(S, E, .065, W); b.limb(E, Wr, .058, W);
+    b.ball(pv(s * .07, 1.1, -.225), [.034, .026, .05], skin, 8);
+  }
+  b.box(pv(0, 1.14, -.25), .17, .23, .035, [-.7, 0, 0], '#5a1f23');
+  return b.geo();
+}
+
+/* etiqueta com o nome */
+function labelSprite(text) {
+  const c = document.createElement('canvas'), g = c.getContext('2d'), fs = 44;
+  const font = `600 ${fs}px Inter, system-ui, sans-serif`;
+  g.font = font;
+  const w = Math.ceil(g.measureText(text).width) + 48, h = fs + 28;
+  c.width = w; c.height = h;
+  g.font = font; g.fillStyle = 'rgba(255,255,255,.93)';
+  g.beginPath(); if (g.roundRect) g.roundRect(0, 0, w, h, h / 2); else g.rect(0, 0, w, h); g.fill();
+  g.fillStyle = '#1d1b1e'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, w / 2, h / 2 + 2);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false, fog: false }));
+  s.scale.set(.12 * w / h, .12, 1); s.renderOrder = 5;
+  return s;
+}
+const short = n => n.length > 22 ? n.slice(0, 21) + '…' : n;
+function personObj(P, pose, x, z, ry) {
+  const g = new THREE.Group();
+  const mesh = new THREE.Mesh(pose === 'sit' ? seatedGeo(P) : standingGeo(P), M.person);
+  mesh.castShadow = mesh.receiveShadow = true;
+  if (P.sex === 'm') mesh.scale.setScalar(.96);
+  g.add(mesh);
+  const lab = labelSprite(short(P.name));
+  lab.position.set(0, pose === 'sit' ? 1.36 : 1.86, 0); lab.visible = data.showNames;
+  g.add(lab);
+  g.position.set(x, 0, z); g.rotation.y = ry; g.userData.label = lab;
+  scene.add(g);
+  return g;
+}
+
+/* padre sob o arco, de frente para os convidados */
+{
+  const pr = new THREE.Mesh(priestGeo(), M.person);
+  pr.position.set(0, .12, -3.92); pr.rotation.y = PI; pr.castShadow = pr.receiveShadow = true;
+  scene.add(pr);
+}
+
+/* lugares dos padrinhos: de cada lado do altar, 4 filas de 5 pessoas lado a lado,
+   viradas para o corredor e um pouco para o altar (casal fica sempre lado a lado) */
+const SPOTS = { noiva: [], noivo: [] };
+for (const [side, s] of [['noiva', -1], ['noivo', 1]]) for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) {
+  const x = s * [2.45, 3.15, 3.85, 4.5][r], z = -3.55 + c * .55, dx = -s * Math.cos(.35), dz = -Math.sin(.35);
+  SPOTS[side].push({ r, c, x, z, ry: Math.atan2(-dx, -dz) });
 }
 
 /* ---------- pós-processamento ---------- */
@@ -579,45 +883,245 @@ function setTime(k) {
   document.querySelectorAll('#time button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
 }
 
-/* ---------- vistas de câmera ---------- */
+/* ---------- câmera ---------- */
 const VIEWS = {
   geral: [[10.4, 7.3, 18.3], [-1.5, .5, 4.3]],
   entrada: [[0, 1.6, 15.8], [0, 1.15, -3]],
   altar: [[0, 1.8, -8.8], [0, 1, 5]],
   aerea: [[0, 33, 7.5], [0, 0, 4.2]],
 };
-const TALL = { geral: [[13, 12, 25], [0, .5, 3.5]] };
+const TALL = { geral: [[13, 12, 25], [0, .5, 3.5]], aerea: [[0, 40, 7.5], [0, 0, 4]] };
 let tween = null;
+function fly(p, t, instant) {
+  if (instant || reduce) { tween = null; camera.position.copy(p); controls.target.copy(t); controls.update(); return; }
+  tween = { s: performance.now(), p0: camera.position.clone(), t0: controls.target.clone(), p, t };
+}
 function goTo(k, instant) {
   if (!VIEWS[k]) k = 'geral';
   state.view = k;
   const [p, t] = (camera.aspect < 1 && TALL[k] || VIEWS[k]).map(a => V(...a));
   document.querySelectorAll('#views button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
-  if (instant || reduce) { tween = null; camera.position.copy(p); controls.target.copy(t); controls.update(); return; }
-  tween = { s: performance.now(), p0: camera.position.clone(), t0: controls.target.clone(), p, t };
+  fly(p, t, instant);
 }
+function unpressViews() { document.querySelectorAll('#views button').forEach(b => b.setAttribute('aria-pressed', 'false')); }
 controls.addEventListener('start', () => { tween = null; });
 document.querySelectorAll('#views button').forEach(b => b.addEventListener('click', () => goTo(b.dataset.k)));
 document.querySelectorAll('#time button').forEach(b => b.addEventListener('click', () => setTime(b.dataset.k)));
 
+/* =====================================================================
+   LISTA DE CONVIDADOS E PADRINHOS
+   ===================================================================== */
+const KEY = 'casamento-convidados:v1';
+const data = { guests: [], padrinhos: [], showNames: true };
+const objs = new Map();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {} }
+function loadSaved() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; } }
+
+function freeSeats(n) {
+  const used = new Set(data.guests.flatMap(g => g.slots));
+  for (let r = 0; r < 10; r++) for (const s of [0, 1]) for (let k = 0; k <= 5 - n; k++) {
+    const idx = Array.from({ length: n }, (_, j) => r * 10 + s * 5 + k + j);
+    if (idx.every(i => !used.has(i))) return idx;
+  }
+  return null;
+}
+function freeSpots(side, n) {
+  const used = new Set(data.padrinhos.filter(p => p.side === side).flatMap(p => p.slots));
+  for (let r = 0; r < 4; r++) for (let c = 0; c <= 5 - n; c++) {
+    const idx = Array.from({ length: n }, (_, j) => r * 5 + c + j);
+    if (idx.every(i => !used.has(i))) return idx;
+  }
+  return null;
+}
+function spotOf(e, i) { return e.type === 'g' ? SEATS[e.slots[i]] : SPOTS[e.side][e.slots[i]]; }
+function showEntry(e) {
+  const list = e.people.map((P, i) => { const s = spotOf(e, i); return personObj(P, e.type === 'g' ? 'sit' : 'stand', s.x, s.z, s.ry); });
+  objs.set(e.id, list);
+}
+function hideEntry(id) {
+  for (const g of objs.get(id) || []) {
+    g.traverse(o => { o.geometry?.dispose?.(); if (o.material?.map) { o.material.map.dispose(); o.material.dispose(); } });
+    scene.remove(g);
+  }
+  objs.delete(id);
+}
+function valid(e, type) {
+  if (!e || !Array.isArray(e.people) || !Array.isArray(e.slots) || e.people.length !== e.slots.length || e.people.length < 1 || e.people.length > 2) return false;
+  return e.slots.every(i => Number.isInteger(i) && (type === 'g' ? i >= 0 && i < 100 : i >= 0 && i < 20 && (e.side === 'noiva' || e.side === 'noivo')));
+}
+function restore(d) {
+  for (const id of [...objs.keys()]) hideEntry(id);
+  data.guests = []; data.padrinhos = [];
+  data.showNames = d?.showNames !== false;
+  const usedG = new Set(), usedP = { noiva: new Set(), noivo: new Set() };
+  for (const e of d?.guests || []) if (valid(e, 'g') && e.slots.every(i => !usedG.has(i))) { e.type = 'g'; e.slots.forEach(i => usedG.add(i)); data.guests.push(e); }
+  for (const e of d?.padrinhos || []) if (valid(e, 'p') && e.slots.every(i => !usedP[e.side].has(i))) { e.type = 'p'; e.slots.forEach(i => usedP[e.side].add(i)); data.padrinhos.push(e); }
+  [...data.guests, ...data.padrinhos].forEach(showEntry);
+  $('names').checked = data.showNames;
+  renderer.shadowMap.needsUpdate = true;
+  refresh();
+}
+function focusEntry(e) {
+  const s = spotOf(e, 0), s2 = spotOf(e, e.slots.length - 1);
+  const cx = (s.x + s2.x) / 2, cz = (s.z + s2.z) / 2, ry = s.ry, sit = e.type === 'g';
+  const fx = -Math.sin(ry), fz = -Math.cos(ry);
+  const t = V(cx, sit ? .95 : 1.3, cz);
+  const d = sit ? 3.2 : 3.9;
+  fly(V(cx + fx * d + (sit ? .6 : 0), sit ? 1.9 : 2.2, cz + fz * d), t);
+  unpressViews();
+}
+
+/* formulário */
+const form = { tab: 'g', kind: 'single', side: 'noiva', open: [false, false], p: [] };
+const newPerson = sex => ({ name: '', sex, look: randomLook(sex) });
+form.p = [newPerson('m'), newPerson('h')];
+const SEX = [['m', 'Mulher'], ['h', 'Homem']];
+function personHTML(i) {
+  const p = form.p[i], L = p.look, two = form.kind === 'casal', g = form.tab === 'g';
+  const legend = two ? `Pessoa ${i + 1}` : (g ? 'Convidado' : 'Padrinho ou madrinha');
+  const ph = g ? (i ? 'Nome do acompanhante (opcional)' : 'Nome do convidado') : (i ? 'Nome (opcional)' : 'Nome');
+  const sw = (key, list) => list.map(([c, n]) => `<button type="button" class="sw" style="background:${c}" data-a="${key}" data-i="${i}" data-v="${c}" aria-label="${n}" aria-pressed="${L[key] === c}"></button>`).join('');
+  const chips = (key, list) => list.map(([v, n]) => `<button type="button" class="chip" data-a="${key}" data-i="${i}" data-v="${v}" aria-pressed="${L[key] === v}">${n}</button>`).join('');
+  return `<fieldset><legend>${legend}</legend>
+    <label class="f" for="nm${i}">Nome</label>
+    <input type="text" id="nm${i}" data-i="${i}" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="${ph}" value="${esc(p.name)}">
+    <div class="seg sm" role="group" aria-label="Sexo">${SEX.map(([v, n]) => `<button type="button" data-a="sex" data-i="${i}" data-v="${v}" aria-pressed="${p.sex === v}">${n}</button>`).join('')}</div>
+    <details class="look" data-i="${i}"${form.open[i] ? ' open' : ''}><summary><span class="dots"><i style="background:${L.skin}"></i><i style="background:${L.hairColor}"></i><i style="background:${L.outfit}"></i></span>Aparência</summary>
+      <p class="lbl">Pele</p><div class="row">${sw('skin', SKINS)}</div>
+      <p class="lbl">Cabelo</p><div class="row">${chips('hair', HAIR[p.sex])}</div>
+      <p class="lbl">Cor do cabelo</p><div class="row">${sw('hairColor', HAIRC)}</div>
+      <p class="lbl">${p.sex === 'h' ? 'Terno' : 'Vestido'}</p><div class="row">${sw('outfit', OUTFIT[p.sex])}</div>
+      ${p.sex === 'm' && g ? `<div class="row" style="margin-top:10px">${chips('vestido', DRESS_LEN)}</div>` : ''}
+      <button type="button" class="chip rand" data-a="rand" data-i="${i}">Sortear aparência</button>
+    </details></fieldset>`;
+}
+function renderForm() {
+  const g = form.tab === 'g', two = form.kind === 'casal';
+  const segs = (key, list) => `<div class="seg" role="group">${list.map(([v, n]) => `<button type="button" data-a="${key}" data-v="${v}" aria-pressed="${form[key] === v}">${n}</button>`).join('')}</div>`;
+  $('form').innerHTML =
+    segs('kind', [['single', 'Individual'], ['casal', 'Casal']]) +
+    (g ? '' : segs('side', [['noiva', 'Lado da noiva'], ['noivo', 'Lado do noivo']])) +
+    personHTML(0) + (two ? personHTML(1) : '') +
+    `<button type="submit" class="primary">${g ? (two ? 'Sentar o casal' : 'Sentar convidado') : (two ? 'Colocar o casal no altar' : 'Colocar no altar')}</button>`;
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === form.tab));
+}
+function msg(t) { $('msg').textContent = t; }
+const placeName = (e, i) => {
+  const s = spotOf(e, i);
+  return e.type === 'g' ? `Fileira ${s.r + 1}, ${s.s < 0 ? 'esquerda' : 'direita'}` : (e.side === 'noiva' ? 'Lado da noiva' : 'Lado do noivo');
+};
+function refresh() {
+  const seated = data.guests.reduce((n, e) => n + e.people.length, 0), pad = data.padrinhos.reduce((n, e) => n + e.people.length, 0);
+  $('cntG').textContent = `${seated}/100`; $('cntP').textContent = pad;
+  const g = form.tab === 'g', list = (g ? data.guests : data.padrinhos).slice().reverse();
+  $('count').textContent = g ? `${seated} de 100 lugares ocupados` : `${pad} ${pad === 1 ? 'padrinho' : 'padrinhos'} no altar`;
+  $('list').innerHTML = list.length ? list.map(e => `<li>
+      <button class="who" data-focus="${e.id}"><span class="dots">${e.people.map(p => `<i style="background:${esc(p.look.outfit)}"></i>`).join('')}</span>
+        <span><b>${esc(e.people.map(p => p.name).join(' e '))}</b><span>${placeName(e, 0)}</span></span></button>
+      <button class="rm" data-rm="${e.id}" aria-label="Remover ${esc(e.people.map(p => p.name).join(' e '))}">×</button></li>`).join('')
+    : `<li class="empty">${g ? 'Nenhum convidado ainda. Digite um nome acima.' : 'Nenhum padrinho ainda.'}</li>`;
+  $('clear').hidden = !list.length; $('clear').classList.remove('warn'); $('clear').textContent = 'Remover todos';
+}
+function submit(ev) {
+  ev.preventDefault();
+  const g = form.tab === 'g', n = form.kind === 'casal' ? 2 : 1;
+  if (!form.p[0].name.trim()) { msg('Escreva o nome primeiro.'); $('nm0')?.focus(); return; }
+  const people = form.p.slice(0, n).map((p, i) => ({
+    name: (p.name.trim() || (g ? 'Acompanhante' : (p.sex === 'm' ? 'Madrinha' : 'Padrinho'))).slice(0, 40),
+    sex: p.sex, look: { ...p.look },
+  }));
+  const slots = g ? freeSeats(n) : freeSpots(form.side, n);
+  if (!slots) { msg(g ? (n === 2 ? 'Não há mais dois lugares juntos livres.' : 'Todos os 100 lugares já estão ocupados.') : 'Não há mais espaço desse lado do altar.'); return; }
+  const e = { id: uid(), type: g ? 'g' : 'p', kind: form.kind, people, slots };
+  if (!g) e.side = form.side;
+  (g ? data.guests : data.padrinhos).push(e);
+  showEntry(e); renderer.shadowMap.needsUpdate = true; save(); refresh();
+  msg(`${people.map(p => p.name).join(' e ')} ${g ? (n === 2 ? 'sentaram' : 'sentou') : (n === 2 ? 'estão' : 'está')} ${g ? 'na ' + placeName(e, 0).toLowerCase() : 'no ' + placeName(e, 0).toLowerCase()}.`);
+  focusEntry(e);
+  form.p.forEach(p => { p.name = ''; p.look = randomLook(p.sex); });
+  renderForm();
+  if (matchMedia('(pointer: fine)').matches) $('nm0')?.focus(); else document.activeElement?.blur();
+}
+$('form').addEventListener('submit', submit);
+$('form').addEventListener('input', e => { const i = e.target.dataset.i; if (e.target.matches('input[type=text]') && i != null) form.p[i].name = e.target.value; });
+$('form').addEventListener('toggle', e => { if (e.target.matches('details.look')) form.open[e.target.dataset.i] = e.target.open; }, true);
+$('form').addEventListener('click', e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const a = b.dataset.a, v = b.dataset.v, p = form.p[b.dataset.i];
+  if (a === 'kind' || a === 'side') form[a] = v;
+  else if (a === 'sex') { if (p.sex !== v) { p.sex = v; p.look = randomLook(v, { skin: p.look.skin, hairColor: p.look.hairColor }); } }
+  else if (a === 'rand') p.look = randomLook(p.sex);
+  else p.look[a] = v;
+  renderForm();
+  document.querySelector(`[data-a="${a}"][data-v="${CSS.escape(v || '')}"]${b.dataset.i != null ? `[data-i="${b.dataset.i}"]` : ''}`)?.focus();
+});
+$('list').addEventListener('click', e => {
+  const rm = e.target.closest('[data-rm]'), fo = e.target.closest('[data-focus]');
+  if (rm) {
+    const id = rm.dataset.rm;
+    data.guests = data.guests.filter(x => x.id !== id); data.padrinhos = data.padrinhos.filter(x => x.id !== id);
+    hideEntry(id); renderer.shadowMap.needsUpdate = true; save(); refresh(); msg('Removido.');
+  } else if (fo) {
+    const en = [...data.guests, ...data.padrinhos].find(x => x.id === fo.dataset.focus);
+    if (en) focusEntry(en);
+  }
+});
+$('clear').addEventListener('click', () => {
+  const c = $('clear');
+  if (!c.classList.contains('warn')) { c.classList.add('warn'); c.textContent = form.tab === 'g' ? 'Toque de novo para remover todos os convidados' : 'Toque de novo para remover todos os padrinhos'; return; }
+  const arr = form.tab === 'g' ? data.guests : data.padrinhos;
+  arr.forEach(x => hideEntry(x.id));
+  if (form.tab === 'g') data.guests = []; else data.padrinhos = [];
+  renderer.shadowMap.needsUpdate = true; save(); refresh(); msg('Lista esvaziada.');
+});
+$('names').addEventListener('change', e => {
+  data.showNames = e.target.checked;
+  for (const list of objs.values()) list.forEach(g => { g.userData.label.visible = data.showNames; });
+  save();
+});
+
+/* abrir e fechar o painel */
+function setTab(t) { form.tab = t; form.kind = 'single'; renderForm(); refresh(); msg(''); }
+function openSheet(t) {
+  setTab(t); $('sheet').hidden = false; document.body.classList.add('open'); layoutView();
+  if (matchMedia('(pointer: fine)').matches) $('nm0')?.focus();
+}
+function closeSheet() { $('sheet').hidden = true; document.body.classList.remove('open'); layoutView(); $(form.tab === 'g' ? 'fabG' : 'fabP').focus(); }
+$('fabG').addEventListener('click', () => openSheet('g'));
+$('fabP').addEventListener('click', () => openSheet('p'));
+$('close').addEventListener('click', closeSheet);
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sheet').hidden) closeSheet(); });
+
+/* com o painel aberto, a cena desloca o centro para a parte visível da tela */
+function layoutView() {
+  const w = innerWidth, h = innerHeight, sh = $('sheet');
+  if (sh.hidden) camera.clearViewOffset();
+  else if (w < 800) camera.setViewOffset(w, h, 0, sh.offsetHeight * .5, w, h);
+  else camera.setViewOffset(w, h, 208, 0, w, h);
+}
+
 addEventListener('resize', () => {
   const w = innerWidth, h = innerHeight;
   camera.aspect = w / h; camera.fov = w < h ? 58 : 42; camera.updateProjectionMatrix();
-  renderer.setSize(w, h); composer.setSize(w, h);
+  renderer.setSize(w, h); composer.setSize(w, h); layoutView();
 });
 
-/* ---------- início (guarda vista e horário entre versões) ---------- */
+/* ---------- início: restaura vista, horário e listas ---------- */
 const hot = window.claude?.hot;
-hot?.snapshot?.(() => ({ view: state.view, time: state.time }));
-const boot = d => { setTime(d?.time); goTo(d?.view, true); };
+hot?.snapshot?.(() => ({ view: state.view, time: state.time, data: { guests: data.guests, padrinhos: data.padrinhos, showNames: data.showNames } }));
+const boot = d => { setTime(d?.time); goTo(d?.view, true); restore(d?.data || loadSaved()); };
+renderForm();
 boot({});
-if (hot?.ready) hot.ready(boot);
+if (hot?.ready) hot.ready(d => { if (d && Object.keys(d).length) boot(d); });
 
 const clock = new THREE.Clock();
 let first = true;
 renderer.setAnimationLoop(() => {
   if (tween) {
-    const k = Math.min(1, (performance.now() - tween.s) / 1700), e = k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2;
+    const k = Math.min(1, (performance.now() - tween.s) / 1500), e = k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2;
     camera.position.lerpVectors(tween.p0, tween.p, e); controls.target.lerpVectors(tween.t0, tween.t, e);
     if (k === 1) tween = null;
   }
