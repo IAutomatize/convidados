@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--panel:light-dark(rgba(255,255,255,.92),rgba(24,22,28,.88));--solid:light-dark(#fff,#1d1b20);--ink:light-dark(#1d1b1e,#f4f0ea);--mute:light-dark(#5b5660,#c2bbc4);--line:light-dark(rgba(0,0,0,.11),rgba(255,255,255,.14));--field:light-dark(#f2f0ed,#2a2730);--acc:light-dark(#9e3346,#f2a6b2);--accbg:#9e3346}
+:root{color-scheme:light dark;--panel:light-dark(rgba(255,255,255,.92),rgba(24,22,28,.88));--solid:light-dark(#fff,#1d1b20);--ink:light-dark(#1d1b1e,#f4f0ea);--mute:light-dark(#5b5660,#c2bbc4);--line:light-dark(rgba(0,0,0,.11),rgba(255,255,255,.14));--field:light-dark(#f2f0ed,#2a2730);--acc:light-dark(#1d4ed8,#93b4ff);--accbg:#2563eb}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;background:#9fb1bb}
@@ -45,63 +45,80 @@ h1{margin:0;font:400 26px/1.05 "Instrument Serif",Georgia,serif}
 /* botões flutuantes */
 #fabs{position:fixed;right:10px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:6;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .fab{display:flex;align-items:center;gap:9px;min-height:52px;padding:0 18px 0 14px;border:0;border-radius:999px;font-weight:600;font-size:15px;color:var(--ink)}
-.fab.main{background:var(--accbg);color:#fff;box-shadow:0 10px 26px rgba(158,51,70,.45)}
+.fab.main{background:var(--accbg);color:#fff;box-shadow:0 10px 26px rgba(37,99,235,.45)}
 .fab svg{width:22px;height:22px;flex:none}
 .fab small{font-weight:500;font-size:13px;opacity:.85}
 
-/* painel */
-#sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;flex-direction:column;max-height:64dvh;border-radius:20px 20px 0 0;background:var(--solid);box-shadow:0 -12px 40px rgba(0,0,0,.25)}
+/* painel de cadastro: claro, compacto, detalhes em azul */
+#sheet{--s-ink:#1b2333;--s-mute:#667085;--s-line:#e4e7ec;--s-field:#f2f4f7;--blue:#2563eb;--blue-soft:#e8f0fe;
+  position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;flex-direction:column;max-height:80dvh;border-radius:18px 18px 0 0;
+  background:#fff;color:var(--s-ink);color-scheme:light;box-shadow:0 -10px 34px rgba(15,23,42,.22);font-size:14px;line-height:1.35}
 #sheet[hidden]{display:none}
-.grab{width:40px;height:5px;margin:8px auto 0;border-radius:3px;background:var(--line)}
-.sh-head{display:flex;align-items:center;gap:8px;padding:8px 12px 10px;border-bottom:1px solid var(--line)}
-.tabs{flex:1;display:flex;gap:4px;padding:3px;border-radius:12px;background:var(--field)}
-.tabs button{flex:1;min-height:42px;border:0;border-radius:9px;background:none;font-weight:600}
-.tabs button[aria-selected=true]{background:var(--solid);box-shadow:0 1px 4px rgba(0,0,0,.14)}
-.x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--field);font-size:22px;line-height:1}
-.sh-body{overflow-y:auto;padding:14px 14px max(20px,env(safe-area-inset-bottom));overscroll-behavior:contain}
-.seg{display:flex;gap:4px;padding:3px;margin:0 0 12px;border-radius:12px;background:var(--field)}
-.seg button{flex:1;min-height:42px;border:0;border-radius:9px;background:none;font-weight:500}
-.seg button[aria-pressed=true]{background:var(--accbg);color:#fff}
-.seg.sm{margin:10px 0 0}
-.seg.sm button{min-height:38px}
-fieldset{margin:0 0 12px;padding:12px;border:1px solid var(--line);border-radius:14px}
-legend{padding:0 6px;font-weight:600;font-size:14px}
-.f{display:block;margin:0 0 5px;font-size:13px;color:var(--mute)}
-input[type=text]{width:100%;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);font-size:16px}
-.look{margin-top:10px}
-.look summary{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer;font-weight:500;font-size:14px}
-.lbl{margin:12px 0 6px;font-size:13px;color:var(--mute)}
-.row{display:flex;flex-wrap:wrap;gap:8px}
-.sw{width:36px;height:36px;padding:0;border:3px solid var(--solid);border-radius:50%;box-shadow:0 0 0 1px var(--line)}
-.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--acc)}
-.chip{min-height:38px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:none;font-size:14px}
-.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--solid)}
-.rand{margin-top:12px}
+#sheet button:focus-visible,#sheet input:focus-visible,#sheet summary:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.grab{width:36px;height:4px;margin:6px auto 0;border-radius:2px;background:#d0d5dd}
+.sh-head{display:flex;align-items:center;gap:8px;padding:6px 10px 6px}
+.tabs{flex:1;display:flex;gap:2px;padding:3px;border-radius:10px;background:var(--s-field)}
+.tabs button{flex:1;min-height:34px;border:0;border-radius:8px;background:none;font-weight:600;font-size:14px;color:var(--s-mute)}
+.tabs button[aria-selected=true]{background:#fff;color:var(--blue);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+#sheet .x{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:var(--s-field);color:var(--s-ink);font-size:20px;line-height:1}
+.sh-body{overflow-y:auto;padding:2px 10px max(12px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+.opts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:2px 0 8px}
+.opt{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--s-mute)}
+.seg{display:flex;gap:2px;padding:2px;border-radius:9px;background:var(--s-field)}
+.seg button{min-height:32px;padding:0 10px;border:0;border-radius:7px;background:none;font-size:13px;font-weight:500;color:var(--s-ink);white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.pcard{margin:0 0 6px;padding:7px;border:1px solid var(--s-line);border-radius:10px}
+.ptop{display:flex;align-items:center;gap:6px}
+#sheet input[type=text]{flex:1;width:100%;height:36px;padding:0 10px;border:1px solid var(--s-line);border-radius:8px;background:var(--s-field);font-size:16px;color:var(--s-ink)}
+#sheet input[type=text]:focus{border-color:var(--blue);background:#fff;outline:none;box-shadow:0 0 0 3px var(--blue-soft)}
+.look{margin-top:5px}
+.look summary{display:flex;align-items:center;gap:8px;min-height:26px;cursor:pointer;font-size:13px;color:var(--s-mute);list-style:none}
+.look summary::-webkit-details-marker{display:none}
+.look summary::after{content:"";width:6px;height:6px;margin-left:2px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg)}
+.look[open] summary::after{transform:rotate(45deg)}
+.grid{display:grid;grid-template-columns:54px minmax(0,1fr);gap:6px 6px;align-items:center;margin:4px 0 2px}
+.grid > span{font-size:13px;color:var(--s-mute)}
+.row{display:flex;flex-wrap:wrap;gap:5px}
+.sw{width:26px;height:26px;padding:0;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px var(--s-line)}
+.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--blue)}
+.chip{min-height:28px;padding:0 8px;border:1px solid var(--s-line);border-radius:999px;background:#fff;font-size:13px;color:var(--s-ink)}
+.chip[aria-pressed=true]{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
 .dots{display:inline-flex}
-.dots i{width:16px;height:16px;margin-right:-5px;border:2px solid var(--solid);border-radius:50%}
-.primary{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--accbg);color:#fff;font-weight:600;font-size:16px}
-.msg{min-height:20px;margin:10px 2px 0;font-size:14px;color:var(--acc)}
-.meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 4px;font-size:14px}
+.dots i{width:14px;height:14px;margin-right:-4px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px var(--s-line)}
+.actions{position:sticky;bottom:0;z-index:1;display:flex;gap:6px;padding:6px 0 4px;background:#fff}
+.primary{flex:1;height:42px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:600;font-size:15px}
+.ghost{flex:none;height:42px;padding:0 14px;border:1px solid var(--s-line);border-radius:10px;background:#fff;color:var(--s-ink);font-size:14px}
+.ghost.danger{color:#d92d20}
+.editing{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:6px 6px 6px 10px;border-radius:8px;background:var(--blue-soft);color:var(--blue);font-size:13px;font-weight:600}
+.editing span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.editing button{flex:none;min-height:30px;padding:0 10px;border:0;border-radius:7px;background:#fff;color:var(--blue);font-size:13px;font-weight:600}
+.msg{margin:2px 2px 0;font-size:13px;color:var(--blue)}
+.msg:empty{display:none}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 0;font-size:13px}
 .meta b{font-weight:600}
-.meta label{display:flex;align-items:center;gap:6px;min-height:40px;color:var(--mute)}
-.meta input{width:20px;height:20px;accent-color:var(--accbg)}
-.list{list-style:none;margin:0;padding:0}
-.list li{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line)}
-.who{flex:1;display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 0;border:0;background:none;text-align:left}
-.who b{display:block;font-weight:600}
-.who span{display:block;font-size:13px;color:var(--mute)}
-.rm{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--field);font-size:18px}
-.mv{flex:none;min-height:40px;padding:0 13px;border:0;border-radius:999px;background:var(--field);font-size:14px;font-weight:500}
-.hint{margin:6px 2px 0;font-size:13px;color:var(--mute)}
-#movebar{position:fixed;left:10px;right:10px;top:max(10px,env(safe-area-inset-top));z-index:8;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:14px;font-weight:500;font-size:15px}
+.meta label{display:flex;align-items:center;gap:6px;min-height:32px;color:var(--s-mute)}
+.meta input{width:18px;height:18px;accent-color:var(--blue)}
+.list{list-style:none;margin:2px 0 0;padding:0}
+.list li{display:flex;align-items:center;gap:4px;border-top:1px solid var(--s-line)}
+.who{flex:1;display:flex;align-items:center;gap:8px;min-height:46px;padding:3px 0;border:0;background:none;text-align:left;color:var(--s-ink)}
+.who > span:last-child{min-width:0}
+.who b{display:block;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who small{display:block;font-size:13px;color:var(--s-mute)}
+.ib{flex:none;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:8px;background:var(--s-field);color:var(--s-ink)}
+.ib svg{width:17px;height:17px}
+.ib.rm{color:#d92d20}
+.hint{margin:4px 2px 0;font-size:13px;color:var(--s-mute)}
+#movebar{position:fixed;left:10px;right:10px;top:max(10px,env(safe-area-inset-top));z-index:8;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;border-radius:14px;font-weight:500;font-size:14px}
 #movebar[hidden]{display:none}
-#movebar span{flex:1}
-#movebar button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--accbg);color:#fff;font-weight:600}
-#movebar button[hidden]{display:none}
+#movebar > span{flex:1;min-width:0}
+#movebtns{display:flex;gap:6px}
+#movebtns button{flex:none;min-height:40px;padding:0 14px;border:0;border-radius:10px;background:var(--accbg);color:#fff;font-weight:600}
+#movebtns button.sec{background:var(--field);color:var(--ink)}
+#movebtns button.close{width:40px;padding:0;background:none;color:var(--ink);font-size:20px}
 body.moving #info,body.moving #fabs,body.bar #info,body.moving #infoBtn,body.bar #infoBtn{display:none}
-.empty{padding:14px 2px;color:var(--mute);font-size:14px}
-.clear{margin:12px 0 0;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--mute);font-size:14px}
-.clear.warn{border-color:var(--accbg);color:var(--acc)}
+.empty{padding:12px 2px;color:var(--s-mute);font-size:13px}
+.clear{margin:10px 0 0;min-height:36px;padding:0 12px;border:1px solid var(--s-line);border-radius:8px;background:#fff;color:var(--s-mute);font-size:13px}
+.clear.warn{border-color:#d92d20;color:#d92d20}
 body.open #fabs{display:none}
 
 @media(max-width:799px){body.open #info{display:none}}
@@ -168,7 +185,7 @@ body.open #fabs{display:none}
   </button>
 </div>
 
-<div id="movebar" class="glass" role="status" hidden><span id="movemsg"></span><button id="movecancel" type="button">Cancelar</button></div>
+<div id="movebar" class="glass" role="status" hidden><span id="movemsg"></span><div id="movebtns"></div></div>
 
 <section id="sheet" role="dialog" aria-label="Convidados e padrinhos" hidden>
   <div class="grab" aria-hidden="true"></div>
@@ -183,7 +200,7 @@ body.open #fabs{display:none}
     <form id="form" novalidate></form>
     <p class="msg" id="msg" role="status"></p>
     <div class="meta"><b id="count"></b><label><input type="checkbox" id="names" checked> Mostrar nomes</label></div>
-    <p class="hint">Para trocar de lugar, toque em "Mover" ou direto na pessoa na cena, e depois num lugar marcado.</p>
+    <p class="hint">Toque numa pessoa na cena para editar ou mudar de lugar.</p>
     <p class="hint" id="sync"></p>
     <ul class="list" id="list"></ul>
     <button type="button" class="clear" id="clear">Remover todos</button>
@@ -1057,7 +1074,7 @@ function syncNote(t) { $('sync').textContent = t; }
 const remote = {
   sb: null, timer: 0, pending: new Map(), deleting: new Set(),
   async init() {
-    if (SB_KEY.startsWith('__')) return syncNote('Lista salva só neste aparelho.');
+    if (SB_KEY.startsWith('__') || new URLSearchParams(location.search).has('local')) return syncNote('Lista salva só neste aparelho.');
     syncNote('Conectando à lista compartilhada…');
     try {
       const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm');
@@ -1112,43 +1129,55 @@ function focusEntry(e) {
   unpressViews();
 }
 
-/* formulário */
-const form = { tab: 'g', kind: 'single', side: 'noiva', kids: 0, open: [], p: [] };
+/* formulário (cadastro e edição) */
+const form = { tab: 'g', kind: 'single', side: 'noiva', kids: 0, edit: null, open: [], p: [] };
 const newPerson = (sex, kid = false) => ({ name: '', sex, kid, look: randomLook(sex, {}, kid) });
-form.p = [newPerson('m'), newPerson('h'), newPerson('m', true), newPerson('h', true), newPerson('m', true)];
+const freshPeople = () => [newPerson('m'), newPerson('h'), newPerson('m', true), newPerson('h', true), newPerson('m', true)];
+form.p = freshPeople();
 const SEX = [['m', 'Mulher'], ['h', 'Homem']], KID_SEX = [['m', 'Menina'], ['h', 'Menino']];
 const joinNames = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1];
+const namesOf = e => joinNames(e.people.map(p => p.name));
+const ICON = {
+  edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
+  move: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>',
+  del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+};
 function formPeople() {
   const adults = form.kind === 'casal' ? [0, 1] : [0], kids = form.tab === 'g' ? [2, 3, 4].slice(0, form.kids) : [];
   return [...adults, ...kids];
 }
 function personHTML(i) {
   const p = form.p[i], L = p.look, two = form.kind === 'casal', g = form.tab === 'g', kid = p.kid;
-  const legend = kid ? `Criança ${i - 1}` : two ? `Pessoa ${i + 1}` : (g ? 'Convidado' : 'Padrinho ou madrinha');
-  const ph = kid ? 'Nome da criança (opcional)' : g ? (i ? 'Nome do acompanhante (opcional)' : 'Nome do convidado') : (i ? 'Nome (opcional)' : 'Nome');
+  const ph = kid ? `Criança ${i - 1} (opcional)` : two ? (i ? 'Pessoa 2 (opcional)' : 'Pessoa 1') : (g ? 'Nome do convidado' : 'Nome do padrinho ou madrinha');
   const sw = (key, list) => list.map(([c, n]) => `<button type="button" class="sw" style="background:${c}" data-a="${key}" data-i="${i}" data-v="${c}" aria-label="${n}" aria-pressed="${L[key] === c}"></button>`).join('');
   const chips = (key, list) => list.map(([v, n]) => `<button type="button" class="chip" data-a="${key}" data-i="${i}" data-v="${v}" aria-pressed="${L[key] === v}">${n}</button>`).join('');
-  return `<fieldset><legend>${legend}</legend>
-    <label class="f" for="nm${i}">Nome</label>
-    <input type="text" id="nm${i}" data-i="${i}" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="${ph}" value="${esc(p.name)}">
-    <div class="seg sm" role="group" aria-label="Sexo">${(kid ? KID_SEX : SEX).map(([v, n]) => `<button type="button" data-a="sex" data-i="${i}" data-v="${v}" aria-pressed="${p.sex === v}">${n}</button>`).join('')}</div>
+  return `<div class="pcard">
+    <div class="ptop">
+      <input type="text" id="nm${i}" data-i="${i}" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="${ph}" aria-label="${ph}" value="${esc(p.name)}">
+      <div class="seg" role="group" aria-label="Sexo">${(kid ? KID_SEX : SEX).map(([v, n]) => `<button type="button" data-a="sex" data-i="${i}" data-v="${v}" aria-pressed="${p.sex === v}">${n}</button>`).join('')}</div>
+    </div>
     <details class="look" data-i="${i}"${form.open[i] ? ' open' : ''}><summary><span class="dots"><i style="background:${L.skin}"></i><i style="background:${L.hairColor}"></i><i style="background:${L.outfit}"></i></span>Aparência</summary>
-      <p class="lbl">Pele</p><div class="row">${sw('skin', SKINS)}</div>
-      <p class="lbl">Cabelo</p><div class="row">${chips('hair', (kid ? KID_HAIR : HAIR)[p.sex])}</div>
-      <p class="lbl">Cor do cabelo</p><div class="row">${sw('hairColor', kid ? HAIRC.slice(0, 5) : HAIRC)}</div>
-      <p class="lbl">${kid ? 'Roupa' : p.sex === 'h' ? 'Terno' : 'Vestido'}</p><div class="row">${sw('outfit', kid ? KID_OUT : OUTFIT[p.sex])}</div>
-      ${p.sex === 'm' && g && !kid ? `<div class="row" style="margin-top:10px">${chips('vestido', DRESS_LEN)}</div>` : ''}
-      <button type="button" class="chip rand" data-a="rand" data-i="${i}">Sortear aparência</button>
-    </details></fieldset>`;
+      <div class="grid">
+        <span>Pele</span><div class="row">${sw('skin', SKINS)}</div>
+        <span>Cabelo</span><div class="row">${chips('hair', (kid ? KID_HAIR : HAIR)[p.sex])}</div>
+        <span>Cor</span><div class="row">${sw('hairColor', kid ? HAIRC.slice(0, 5) : HAIRC)}</div>
+        <span>${kid ? 'Roupa' : p.sex === 'h' ? 'Terno' : 'Vestido'}</span><div class="row">${sw('outfit', kid ? KID_OUT : OUTFIT[p.sex])}</div>
+        ${p.sex === 'm' && g && !kid ? `<span>Tamanho</span><div class="row">${chips('vestido', [['curto', 'Curto'], ['longo', 'Longo']])}</div>` : ''}
+        <span></span><div class="row"><button type="button" class="chip" data-a="rand" data-i="${i}">Sortear</button></div>
+      </div>
+    </details></div>`;
 }
 function renderForm() {
-  const g = form.tab === 'g', two = form.kind === 'casal', fam = g && form.kids > 0;
-  const segs = (key, list, label) => `${label ? `<p class="lbl">${label}</p>` : ''}<div class="seg" role="group"${label ? ` aria-label="${label}"` : ''}>${list.map(([v, n]) => `<button type="button" data-a="${key}" data-v="${v}" aria-pressed="${String(form[key]) === v}">${n}</button>`).join('')}</div>`;
+  const g = form.tab === 'g', two = form.kind === 'casal', fam = g && form.kids > 0, ed = form.edit && findEntry(form.edit);
+  const segs = (key, list, label) => `<div class="seg" role="group" aria-label="${label}">${list.map(([v, n]) => `<button type="button" data-a="${key}" data-v="${v}" aria-pressed="${String(form[key]) === v}">${n}</button>`).join('')}</div>`;
   $('form').innerHTML =
-    segs('kind', [['single', 'Individual'], ['casal', 'Casal']]) +
-    (g ? segs('kids', [['0', 'Sem filhos'], ['1', '1 filho'], ['2', '2'], ['3', '3']], 'Filhos que vêm junto') : segs('side', [['noiva', 'Lado da noiva'], ['noivo', 'Lado do noivo']])) +
+    (ed ? `<div class="editing"><span>Editando ${esc(namesOf(ed))}</span><button type="button" data-a="canceledit">Cancelar</button></div>` : '') +
+    `<div class="opts">${segs('kind', [['single', 'Individual'], ['casal', 'Casal']], 'Tipo')}
+      ${g ? `<div class="opt">Filhos ${segs('kids', [['0', '0'], ['1', '1'], ['2', '2'], ['3', '3']], 'Filhos que vêm junto')}</div>`
+          : `<div class="opt">Lado ${segs('side', [['noiva', 'Noiva'], ['noivo', 'Noivo']], 'Lado do altar')}</div>`}</div>` +
     formPeople().map(personHTML).join('') +
-    `<button type="submit" class="primary">${g ? (fam ? 'Sentar a família' : two ? 'Sentar o casal' : 'Sentar convidado') : (two ? 'Colocar o casal no altar' : 'Colocar no altar')}</button>`;
+    `<div class="actions"><button type="submit" class="primary">${ed ? 'Salvar alterações' : g ? (fam ? 'Sentar a família' : two ? 'Sentar o casal' : 'Sentar convidado') : (two ? 'Colocar o casal no altar' : 'Colocar no altar')}</button>
+      ${ed ? '<button type="button" class="ghost danger" data-a="remove">Remover</button>' : ''}</div>`;
   document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === form.tab));
 }
 function msg(t) { $('msg').textContent = t; }
@@ -1161,41 +1190,82 @@ function refresh() {
   $('cntG').textContent = `${seated}/100`; $('cntP').textContent = pad;
   const g = form.tab === 'g', list = (g ? data.guests : data.padrinhos).slice().reverse();
   $('count').textContent = g ? `${seated} de 100 lugares ocupados` : `${pad} ${pad === 1 ? 'padrinho' : 'padrinhos'} no altar`;
-  $('list').innerHTML = list.length ? list.map(e => `<li>
+  $('list').innerHTML = list.length ? list.map(e => { const n = esc(namesOf(e)); return `<li>
       <button class="who" data-focus="${e.id}"><span class="dots">${e.people.map(p => `<i style="background:${esc(p.look.outfit)}"></i>`).join('')}</span>
-        <span><b>${esc(joinNames(e.people.map(p => p.name)))}</b><span>${placeName(e, 0)}</span></span></button>
-      <button class="mv" data-mv="${e.id}" aria-label="Mudar de lugar: ${esc(joinNames(e.people.map(p => p.name)))}">Mover</button>
-      <button class="rm" data-rm="${e.id}" aria-label="Remover ${esc(joinNames(e.people.map(p => p.name)))}">×</button></li>`).join('')
-    : `<li class="empty">${g ? 'Nenhum convidado ainda. Digite um nome acima.' : 'Nenhum padrinho ainda.'}</li>`;
+        <span><b>${n}</b><small>${placeName(e, 0)}</small></span></button>
+      <button class="ib" data-ed="${e.id}" aria-label="Editar ${n}">${ICON.edit}</button>
+      <button class="ib" data-mv="${e.id}" aria-label="Mudar de lugar: ${n}">${ICON.move}</button>
+      <button class="ib rm" data-rm="${e.id}" aria-label="Remover ${n}">${ICON.del}</button></li>`; }).join('')
+    : `<li class="empty">${g ? 'Nenhum convidado ainda.' : 'Nenhum padrinho ainda.'}</li>`;
   $('clear').hidden = !list.length; $('clear').classList.remove('warn'); $('clear').textContent = 'Remover todos';
 }
-function submit(ev) {
-  ev.preventDefault();
-  const g = form.tab === 'g', idx = formPeople(), n = idx.length;
-  if (!form.p[0].name.trim()) { msg('Escreva o nome primeiro.'); $('nm0')?.focus(); return; }
-  const people = idx.map(i => {
+function readPeople(g) {
+  return formPeople().map(i => {
     const p = form.p[i];
     const name = p.name.trim() || (p.kid ? (p.sex === 'm' ? 'Menina' : 'Menino') : g ? 'Acompanhante' : (p.sex === 'm' ? 'Madrinha' : 'Padrinho'));
     return p.kid ? { name: name.slice(0, 40), sex: p.sex, kid: true, look: { ...p.look } } : { name: name.slice(0, 40), sex: p.sex, look: { ...p.look } };
   });
+}
+function removeEntry(id) {
+  data.guests = data.guests.filter(x => x.id !== id); data.padrinhos = data.padrinhos.filter(x => x.id !== id);
+  hideEntry(id); renderer.shadowMap.needsUpdate = true; save(); refresh(); remote.remove([id]);
+}
+/* lugares depois de editar: mantém onde estava se couber, senão o primeiro grupo livre */
+function slotsAfterEdit(e, n, side) {
+  const g = e.type === 'g', sameSide = g || side === e.side;
+  if (n === e.slots.length && sameSide) return e.slots;
+  const used = new Set((g ? data.guests : data.padrinhos.filter(x => x.side === side)).filter(x => x.id !== e.id).flatMap(x => x.slots));
+  const start = e.slots[0], base = start - start % 5, k = Math.min(start % 5, 5 - n);
+  const keep = Array.from({ length: n }, (_, j) => base + k + j);
+  return keep.every(i => !used.has(i)) ? keep : firstFree(used, n, e.type);
+}
+function submit(ev) {
+  ev.preventDefault();
+  const g = form.tab === 'g', people = readPeople(g), n = people.length;
+  if (!form.p[0].name.trim()) { msg('Escreva o nome primeiro.'); $('nm0')?.focus(); return; }
+  if (form.edit) {
+    const e = findEntry(form.edit);
+    if (!e) { stopEdit(); return; }
+    const slots = slotsAfterEdit(e, n, form.side);
+    if (!slots) { msg(`Não há ${n} lugares juntos livres para esse grupo.`); return; }
+    Object.assign(e, { people, kind: form.kind, slots }); if (!g) e.side = form.side;
+    hideEntry(e.id); showEntry(e); renderer.shadowMap.needsUpdate = true; save(); refresh(); remote.upsert([e]);
+    msg(`Alterações salvas: ${namesOf(e)}.`); focusEntry(e); stopEdit();
+    return;
+  }
   const slots = g ? freeSeats(n) : freeSpots(form.side, n);
   if (!slots) { msg(g ? (n > 1 ? `Não há mais ${n} lugares juntos livres.` : 'Todos os 100 lugares já estão ocupados.') : 'Não há mais espaço desse lado do altar.'); return; }
   const e = { id: uid(), type: g ? 'g' : 'p', kind: form.kind, people, slots, created: new Date().toISOString() };
   if (!g) e.side = form.side;
   (g ? data.guests : data.padrinhos).push(e);
   showEntry(e); renderer.shadowMap.needsUpdate = true; save(); refresh(); remote.upsert([e]);
-  msg(`${joinNames(people.map(p => p.name))} ${g ? (n > 1 ? 'sentaram' : 'sentou') : (n > 1 ? 'estão' : 'está')} ${g ? 'na ' + placeName(e, 0).toLowerCase() : 'no ' + placeName(e, 0).toLowerCase()}.`);
+  msg(`${namesOf(e)} ${g ? (n > 1 ? 'sentaram' : 'sentou') : (n > 1 ? 'estão' : 'está')} ${g ? 'na ' + placeName(e, 0).toLowerCase() : 'no ' + placeName(e, 0).toLowerCase()}.`);
   focusEntry(e);
   form.p.forEach(p => { p.name = ''; p.look = randomLook(p.sex, {}, p.kid); });
   renderForm();
   if (matchMedia('(pointer: fine)').matches) $('nm0')?.focus(); else document.activeElement?.blur();
 }
+function startEdit(id) {
+  const e = findEntry(id); if (!e) return;
+  endMove(true); hideBar();
+  const adults = e.people.filter(p => !p.kid), kids = e.people.filter(p => p.kid);
+  form.p = freshPeople();
+  adults.forEach((p, i) => { form.p[i] = { name: p.name, sex: p.sex, kid: false, look: { ...p.look } }; });
+  kids.forEach((p, i) => { form.p[2 + i] = { name: p.name, sex: p.sex, kid: true, look: { ...p.look } }; });
+  Object.assign(form, { tab: e.type, edit: id, kind: adults.length > 1 ? 'casal' : 'single', kids: kids.length, side: e.side || 'noiva', open: [] });
+  $('sheet').hidden = false; document.body.classList.add('open');
+  renderForm(); refresh(); msg(''); layoutView(); focusEntry(e);
+  $('sheet').querySelector('.sh-body').scrollTop = 0;
+}
+function stopEdit() { form.edit = null; form.p = freshPeople(); form.kind = 'single'; form.kids = 0; form.open = []; renderForm(); }
 $('form').addEventListener('submit', submit);
 $('form').addEventListener('input', e => { const i = e.target.dataset.i; if (e.target.matches('input[type=text]') && i != null) form.p[i].name = e.target.value; });
 $('form').addEventListener('toggle', e => { if (e.target.matches('details.look')) form.open[e.target.dataset.i] = e.target.open; }, true);
 $('form').addEventListener('click', e => {
   const b = e.target.closest('button[data-a]'); if (!b) return;
   const a = b.dataset.a, v = b.dataset.v, p = form.p[b.dataset.i];
+  if (a === 'canceledit') { stopEdit(); msg(''); return; }
+  if (a === 'remove') { const id = form.edit, e2 = findEntry(id); if (e2) { removeEntry(id); msg(`${namesOf(e2)} saiu da lista.`); } stopEdit(); return; }
   if (a === 'kind' || a === 'side') form[a] = v;
   else if (a === 'kids') form.kids = +v;
   else if (a === 'sex') { if (p.sex !== v) { p.sex = v; p.look = randomLook(v, { skin: p.look.skin, hairColor: p.look.hairColor }, p.kid); } }
@@ -1205,16 +1275,11 @@ $('form').addEventListener('click', e => {
   document.querySelector(`[data-a="${a}"][data-v="${CSS.escape(v || '')}"]${b.dataset.i != null ? `[data-i="${b.dataset.i}"]` : ''}`)?.focus();
 });
 $('list').addEventListener('click', e => {
-  const rm = e.target.closest('[data-rm]'), fo = e.target.closest('[data-focus]'), mv = e.target.closest('[data-mv]');
-  if (mv) startMove(mv.dataset.mv);
-  else if (rm) {
-    const id = rm.dataset.rm;
-    data.guests = data.guests.filter(x => x.id !== id); data.padrinhos = data.padrinhos.filter(x => x.id !== id);
-    hideEntry(id); renderer.shadowMap.needsUpdate = true; save(); refresh(); msg('Removido.'); remote.remove([id]);
-  } else if (fo) {
-    const en = [...data.guests, ...data.padrinhos].find(x => x.id === fo.dataset.focus);
-    if (en) focusEntry(en);
-  }
+  const rm = e.target.closest('[data-rm]'), fo = e.target.closest('[data-focus]'), mv = e.target.closest('[data-mv]'), ed = e.target.closest('[data-ed]');
+  if (ed) startEdit(ed.dataset.ed);
+  else if (mv) startMove(mv.dataset.mv);
+  else if (rm) { const id = rm.dataset.rm; if (form.edit === id) stopEdit(); removeEntry(id); msg('Removido.'); }
+  else if (fo) { const en = findEntry(fo.dataset.focus); if (en) focusEntry(en); }
 });
 $('clear').addEventListener('click', () => {
   const c = $('clear');
@@ -1222,6 +1287,7 @@ $('clear').addEventListener('click', () => {
   const arr = form.tab === 'g' ? data.guests : data.padrinhos;
   arr.forEach(x => hideEntry(x.id)); remote.remove(arr.map(x => x.id));
   if (form.tab === 'g') data.guests = []; else data.padrinhos = [];
+  if (form.edit) stopEdit();
   renderer.shadowMap.needsUpdate = true; save(); refresh(); msg('Lista esvaziada.');
 });
 $('names').addEventListener('change', e => {
@@ -1232,22 +1298,22 @@ $('names').addEventListener('change', e => {
 });
 
 /* abrir e fechar o painel */
-function setTab(t) { form.tab = t; form.kind = 'single'; form.kids = 0; renderForm(); refresh(); msg(''); }
+function setTab(t) { form.tab = t; form.edit = null; form.p = freshPeople(); form.kind = 'single'; form.kids = 0; form.open = []; renderForm(); refresh(); msg(''); }
 function openSheet(t) {
   setTab(t); $('sheet').hidden = false; document.body.classList.add('open'); layoutView();
   if (matchMedia('(pointer: fine)').matches) $('nm0')?.focus();
 }
-function closeSheet() { $('sheet').hidden = true; document.body.classList.remove('open'); layoutView(); $(form.tab === 'g' ? 'fabG' : 'fabP').focus(); }
+function closeSheet() { $('sheet').hidden = true; document.body.classList.remove('open'); form.edit = null; layoutView(); $(form.tab === 'g' ? 'fabG' : 'fabP').focus(); }
 $('fabG').addEventListener('click', () => openSheet('g'));
 $('fabP').addEventListener('click', () => openSheet('p'));
 $('close').addEventListener('click', closeSheet);
 document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
-addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (moveState) endMove(); else if (!$('sheet').hidden) closeSheet(); else if (!$('info').hidden) setInfo(false); });
+addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (moveState) endMove(); else if (!$('movebar').hidden) hideBar(); else if (!$('sheet').hidden) closeSheet(); else if (!$('info').hidden) setInfo(false); });
 
-/* mudar de lugar: toque numa pessoa (ou em "Mover" na lista) e depois num lugar marcado */
+/* tocar numa pessoa abre Editar e Mover; Mover marca os lugares livres */
 let moveState = null, markers = null, barTimer = 0;
 const markerGeo = new THREE.CylinderGeometry(.2, .2, .03, 32);
-const markerMat = new THREE.MeshBasicMaterial({ color: 0xf06b85, transparent: true, opacity: .9, toneMapped: false });
+const markerMat = new THREE.MeshBasicMaterial({ color: 0x3b82f6, transparent: true, opacity: .9, toneMapped: false });
 const findEntry = id => [...data.guests, ...data.padrinhos].find(x => x.id === id);
 function targetsFor(e) {
   const n = e.people.length, out = [];
@@ -1266,10 +1332,22 @@ function targetsFor(e) {
   }
   return out;
 }
-function bar(text, cancel) {
+function bar(text, btns) {
   clearTimeout(barTimer);
-  $('movemsg').textContent = text; $('movecancel').hidden = !cancel; $('movebar').hidden = false; document.body.classList.add('bar');
-  if (!cancel) barTimer = setTimeout(() => { $('movebar').hidden = true; document.body.classList.remove('bar'); }, 2800);
+  $('movemsg').textContent = text;
+  const box = $('movebtns'); box.innerHTML = '';
+  for (const [label, fn, cls, aria] of btns || []) {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+    if (cls) b.className = cls; if (aria) b.setAttribute('aria-label', aria);
+    b.addEventListener('click', fn); box.appendChild(b);
+  }
+  $('movebar').hidden = false; document.body.classList.add('bar');
+  if (!btns) barTimer = setTimeout(hideBar, 2800);
+}
+function hideBar() { clearTimeout(barTimer); $('movebar').hidden = true; document.body.classList.remove('bar'); }
+function selectEntry(id) {
+  const e = findEntry(id); if (!e) return;
+  bar(namesOf(e), [['Editar', () => startEdit(id)], ['Mover', () => startMove(id), 'sec'], ['×', hideBar, 'close', 'Fechar']]);
 }
 function startMove(id) {
   const e = findEntry(id); if (!e) return;
@@ -1293,8 +1371,8 @@ function startMove(id) {
   });
   markers.renderOrder = 4; scene.add(markers);
   document.body.classList.add('moving');
-  const who = joinNames(e.people.map(p => p.name));
-  bar(T.length ? `Toque num lugar marcado para levar ${who}.` : `Não há outro lugar livre para ${who}.`, true);
+  const who = namesOf(e);
+  bar(T.length ? `Toque num lugar azul para levar ${who}.` : `Não há outro lugar livre para ${who}.`, [['Cancelar', () => endMove()]]);
   const tall = camera.aspect < 1;
   if (e.type === 'g') fly(V(0, tall ? 17 : 12, tall ? 8.5 : 10), V(0, 0, 4.2));
   else fly(V(0, tall ? 15 : 8.5, tall ? .5 : 2.6), V(0, 0, -2.5));
@@ -1303,7 +1381,7 @@ function startMove(id) {
 function endMove(silent) {
   if (markers) { scene.remove(markers); markers.dispose(); markers = null; }
   moveState = null; document.body.classList.remove('moving');
-  if (!silent) { $('movebar').hidden = true; document.body.classList.remove('bar'); }
+  if (!silent) hideBar();
   invalidate();
 }
 function doMove(t) {
@@ -1311,9 +1389,8 @@ function doMove(t) {
   e.slots = t.slots; if (e.type === 'p') e.side = t.side;
   hideEntry(e.id); showEntry(e); renderer.shadowMap.needsUpdate = true; save(); refresh(); remote.upsert([e]);
   endMove(true);
-  bar(`${joinNames(e.people.map(p => p.name))} ${e.people.length > 1 ? 'foram' : 'foi'} para ${e.type === 'g' ? 'a ' : 'o '}${placeName(e, 0).toLowerCase()}.`, false);
+  bar(`${namesOf(e)} ${e.people.length > 1 ? 'foram' : 'foi'} para ${e.type === 'g' ? 'a ' : 'o '}${placeName(e, 0).toLowerCase()}.`);
 }
-$('movecancel').addEventListener('click', () => endMove());
 {
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), cv = renderer.domElement;
   let down = null;
@@ -1331,7 +1408,7 @@ $('movecancel').addEventListener('click', () => endMove());
     }
     const h = ray.intersectObjects([...objs.values()].flat(), true)[0];
     let o = h?.object; while (o && !o.userData.id) o = o.parent;
-    if (o) startMove(o.userData.id);
+    if (o) selectEntry(o.userData.id); else if (!$('movebar').hidden) hideBar();
   });
 }
 
