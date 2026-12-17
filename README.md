@@ -38,6 +38,12 @@ Opções úteis: `--shots entrada-tarde,geral-noite` para renderizar só algumas
 
 Abra `index.html` (precisa de internet para carregar o Three.js pela CDN). Arraste para girar; há vistas prontas e os horários de tarde e anoitecer. A página foi pensada primeiro para celular.
 
+O cenário usa materiais reais do Poly Haven convertidos para a web em `assets/` (cerca de 19 MB): céu fotografado (HDRI) que também ilumina a cena, árvores e arbustos escaneados, tufos de grama, flores do campo e texturas de madeira, juta e linho. Para gerar de novo a partir dos assets baixados:
+
+```bash
+/Applications/Blender.app/Contents/MacOS/Blender -b --python exportar_web.py -- --assets ~/assets-casamento --out assets
+```
+
 Para rodar localmente:
 
 ```bash
